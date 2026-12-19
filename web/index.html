@@ -27,14 +27,8 @@
     </div>
   </header>
   <main class="wrap">
-    {% if attention %}
-    <p class="notice">Bei {{ attention }} {{ 'Quelle' if attention == 1 else 'Quellen' }} war der Abruf nicht vollständig.
-      Ältere Inserate sind gekennzeichnet. <a href="#quellen">Zum Quellenstatus</a></p>
-    {% endif %}
     <section aria-labelledby="listings">
       <h2 id="listings">Ein Zuhause gesucht</h2>
-      <p class="catalog-meta"><strong>Katalogstand:</strong> <time datetime="{{ now }}">{{ now | austria }}</time>. Verfügbarkeit bitte direkt beim Verein prüfen; der Katalog bestätigt sie nicht. <a href="#quellen">Stand je Quelle</a></p>
-      <p class="catalog-meta">„Neu entdeckt“ heißt: von Katzenradar in den letzten {{ recent_days }} Tagen erstmals gesehen, nicht neu veröffentlicht. „Nicht aktualisiert“ kennzeichnet einen älteren Quellenstand. Fehlt der Ort im Inserat, ist der Aufenthaltsort unbekannt.</p>
       {% if cards %}
       <div id="filters" class="filters" hidden>
         <label>Suche <input type="search" id="search" name="q" placeholder="Name, Rasse oder Ort"></label>
@@ -151,7 +145,8 @@
     </section>
     <section class="sources" id="quellen" aria-labelledby="sources-title">
       <h2 id="sources-title">Quellen &amp; Stand</h2>
-      <p>Letzter Abruf: <time datetime="{{ now }}">{{ now | austria }}</time>. Bitte prüfe die Verfügbarkeit direkt beim Verein. Einige Quellen listen auch Katzen außerhalb der Steiermark.</p>
+      <p class="catalog-meta"><strong>Katalogstand:</strong> <time datetime="{{ now }}">{{ now | austria }}</time>. Verfügbarkeit bitte direkt beim Verein prüfen; der Katalog bestätigt sie nicht.</p>
+      <p class="catalog-meta">„Neu entdeckt“ heißt: von Katzenradar in den letzten {{ recent_days }} Tagen erstmals gesehen, nicht neu veröffentlicht. „Nicht aktualisiert“ kennzeichnet einen älteren Quellenstand. Fehlt der Ort im Inserat, ist der Aufenthaltsort unbekannt. Einige Quellen listen auch Katzen außerhalb der Steiermark.</p>
       <ul>
         {% for entry in statuses %}
         <li>

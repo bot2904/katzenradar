@@ -37,8 +37,6 @@ def render(output: Path, cards: list[dict], archive: list[dict], statuses: list[
         current=sum(not card["stale"] for card in cards),
         recent=sum(card["recent"] for card in cards),
         recent_days=RECENT_DAYS,
-        attention=sum(status["status"] in {
-                      "stale", "failed", "partial"} for status in statuses),
     )
     output.mkdir(parents=True, exist_ok=True)
     for name in ("site.css", "filter.js", "llms.txt"):
