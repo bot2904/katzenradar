@@ -61,7 +61,7 @@
           <div class="card-body">
             <div class="card-heading">
               <h3>{{ cat.name }}</h3>
-              {% if cat.recent %}<span class="badge">Neu entdeckt</span>{% endif %}
+              {% if cat.recent %}<span class="badge" title="Entdeckt in der letzten Woche">Neu entdeckt</span>{% endif %}
               {% if cat.stale %}<span class="badge stale">Nicht aktualisiert</span>{% endif %}
             </div>
             {% if cat.sex or cat.age or cat.breed or cat.facts.get('Ort') %}
