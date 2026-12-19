@@ -1,0 +1,17 @@
+# Katzenradar · Graz & Steiermark
+
+> German-language, read-only index of cat adoption listings from shelters in and around Styria, Austria. The original shelter listing is authoritative for availability, contact, and adoption.
+
+Use `listings.json` for filtering and comparisons. `refreshed_at` is the catalog refresh time; see `sources` for each source's status and `snapshot_at`. `recent` means first seen by Katzenradar within `recent_window_days`, not newly posted. Exclude cards with `stale: true` when looking for up-to-date matches, and prefer non-stale links in `original_listings`. Even a fresh card does not confirm availability.
+
+`location` is the location explicitly given in the listing, or `null` if unknown. Do not infer it from the shelter. `sex_categories` uses `kater` and `kaetzin`; joint listings can contain both. Use `original_listings[].url` to cite the shelter and `page_url` to link to the corresponding catalog card. Resolve relative links against the file containing them.
+
+## Catalog
+
+- [Current listings (JSON)](listings.json): Deduplicated cards, original links, first-seen dates, and source freshness. Includes flagged stale cards.
+- [Catalog (HTML)](./): Browser filters and individual card links. Listings are present in the HTML without JavaScript; filters require JavaScript.
+- [Source status](./#quellen): Per-source refresh status and links to the shelters.
+
+## Optional
+
+- [Archive (JSON)](archive.json): Former listings, separate from current results. `disappeared_at` is the first refresh at which the listing was missing, not a confirmed adoption date.

@@ -41,7 +41,7 @@ def render(output: Path, cards: list[dict], archive: list[dict], statuses: list[
                       "stale", "failed", "partial"} for status in statuses),
     )
     output.mkdir(parents=True, exist_ok=True)
-    for name in ("site.css", "filter.js"):
+    for name in ("site.css", "filter.js", "llms.txt"):
         shutil.copyfile(WEB / name, output / name)
     (output / "index.html").write_text(page, encoding="utf-8")
     write_feeds(output, cards, archive, statuses, now.isoformat(), photos)

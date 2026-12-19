@@ -348,6 +348,14 @@ class CatalogTests(unittest.TestCase):
             self.assertFalse(page.select("article img, article script"))
             self.assertTrue((out / "filter.js").exists())
             self.assertTrue((out / "site.css").exists())
+            guide_link = page.select_one('link[rel="describedby"]')["href"]
+            self.assertEqual(guide_link, "llms.txt")
+            self.assertIsNotNone(page.select_one('footer a[href="llms.txt"]'))
+            guide = (out / guide_link).read_text(encoding="utf-8")
+            self.assertTrue(guide.startswith("# Katzenradar"))
+            for name in ("listings.json", "archive.json"):
+                self.assertIn(f"({name})", guide)
+                self.assertTrue((out / name).is_file())
             self.assertFalse((out / "state.json").exists())
 
     def test_render_public_feeds_match_html_and_keep_archive_separate(self):
