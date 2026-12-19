@@ -121,6 +121,37 @@ class SourceTests(unittest.TestCase):
         self.assertEqual((entry.name, entry.breed, entry.age,
                          entry.sex), ("Leo", "EKH", "2", "männlich"))
 
+    def test_land_reads_sex_from_body_when_structured_facts_are_missing(self):
+        url = SOURCES[3].url
+        examples = [
+            ("Beelzebub 25142", "<ul><li>Geschlecht: männlich</li></ul>",
+             "", "männlich"),
+            ("Adonis 25141", "<p>🐾 <strong>Kater Adonis</strong> sucht ein Zuhause.</p>",
+             "", "männlich"),
+            ("Lara 24825", "<p>Klein Lara ist eine bezaubernde Katzendame.</p>",
+             "", "weiblich"),
+            ("Leandra 24824", "<p>Leandra ist eine etwa 7 Monate junge Katzendame.</p>",
+             "", "weiblich"),
+            ("Momo", "<p>Momo sucht ein Zuhause bei Kater Leo oder einer Kätzin.</p>",
+             "", ""),
+            ("Lili", "<p>Geschlecht: männlich</p>",
+             '<i class="fa-venus"></i>', "weiblich"),
+        ]
+        gallery = []
+        pages = {}
+        for i, (name, body, icon, _) in enumerate(examples):
+            path = f"/wp/portfolios/cat-{i}/"
+            gallery.append(f'<li class="isotope-item cat-18 cat-27">'
+                           f'<a class="link_to_post" href="{path}"></a><h4>{name}</h4></li>')
+            pages[f"https://www.landestierschutzverein.at{path}"] = (
+                f'<div class="portfolio_category-katzen">{icon}'
+                f'<div class="pet-content">{body}</div></div>')
+        pages[url] = f'<ul id="list" class="isotope-container">{"".join(gallery)}</ul>'
+
+        listings = land(FixtureReader(pages), url)
+        self.assertEqual([(entry.name, entry.sex) for entry in listings],
+                         [(name, sex) for name, _, _, sex in examples])
+
     def test_tiereck_skips_unavailable_cards(self):
         url = SOURCES[4].url
         reader = FixtureReader({url: """

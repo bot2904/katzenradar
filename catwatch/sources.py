@@ -255,6 +255,28 @@ def icon_sex(node: Tag) -> str:
                     if node.select_one(selector))
 
 
+def land_body_sex(name: str, body: Tag) -> str:
+    # Some listings have no sidebar facts or icons. Prefer a labeled value
+    # in the body, then look for wording that identifies the named cat, not
+    # just any mention of a Kater or Kätzin (e.g. a companion).
+    explicit = labels(body.select("p, li")).get("Geschlecht")
+    if explicit:
+        return explicit
+    name = re.escape(re.sub(r"\s+\d+$", "", name))  # Drop shelter ID.
+    lines = [text(block) for block in body.select("h1, h2, h3, h4, p, li")]
+    matches = []
+    age = r"(?:etwa |ca\. )?\d+ (?:Monat|Jahr)e? (?:alt|jung)"
+    for label, role, article, ending in (("männlich", "kater", "ein", "er"),
+                                         ("weiblich", "kätzin|katzendame", "eine", "e")):
+        adjective = rf"(?:(?:{age}|\w+){ending}\s+)?"
+        pattern = re.compile(
+            rf"\b(?:{role})\s+{name}\b"
+            rf"|\b{name}\s+ist\s+{article}\s+{adjective}(?:{role})\b", re.I)
+        if any(pattern.search(line) for line in lines):
+            matches.append(label)
+    return matches[0] if len(matches) == 1 else ""
+
+
 def land(reader: PageReader, url: str) -> list[Listing]:
     gallery = require(reader.html(url), "#list.isotope-container")
     if not gallery.select("li.isotope-item.cat-27"):
@@ -269,13 +291,15 @@ def land(reader: PageReader, url: str) -> list[Listing]:
         listing = Listing(name, detail_url, photos(url, card))
         detail = reader.detail(detail_url, ".portfolio_category-katzen")
         if detail:
-            listing.description = excerpt(
-                text(detail.select_one(".pet-content")))
+            body = detail.select_one(".pet-content")
+            listing.description = excerpt(text(body))
             facts = labels(detail.select(".animal-facts li"))
             facts.pop("Name", None)
             listing.age = facts.pop("Alter/Geschlecht", "")
             listing.sex = icon_sex(detail)
             apply_facts(listing, facts)
+            if not listing.sex and body is not None:
+                listing.sex = land_body_sex(name, body)
             add_photos(listing, detail, detail_url)
         listings.append(listing)
     return listings
