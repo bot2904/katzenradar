@@ -1,6 +1,6 @@
 # Katzenradar Graz & Steiermark
 
-A German-language adoption catalog for Graz and Styrian cat listings. GitHub Actions fetches the listings and deploys a static site: no server, system cron job, or SMTP account. The site includes source filters, original listing links, and a “Neu entdeckt” label for listings first seen in the last seven days. The first run establishes the baseline, so all listings found then are initially marked new.
+A German-language adoption catalog for Graz and Styrian cat listings. GitHub Actions fetches the listings and deploys a static site: no server, system cron job, or SMTP account. The site includes source and gender filters (Kater, Kätzin), original listing links, and a “Neu entdeckt” label for listings first seen in the last seven days. The first run establishes the baseline, so all listings found then are initially marked new.
 
 ## Preview locally
 

@@ -12,6 +12,11 @@ from .sources import Listing, PageReader, Source
 
 LOG = logging.getLogger(__name__)
 
+SEX_PATTERNS = {
+    "kater": re.compile(r"\b(?:kater|m(?:ä|ae|a)nnlich(?:e[mnrs]?)?|m|male)\b|♂"),
+    "kaetzin": re.compile(r"\b(?:k(?:ä|ae|a)tzin(?:nen)?|weiblich(?:e[mnrs]?)?|w|f|female)\b|♀"),
+}
+
 
 class AllSourcesFailed(RuntimeError):
     pass
@@ -103,6 +108,12 @@ class Member:
     stale: bool
 
 
+def sex_categories(listings: list[Listing]) -> list[str]:
+    labels = " ".join(listing.sex.casefold() for listing in listings)
+    return [category for category, pattern in SEX_PATTERNS.items()
+            if pattern.search(labels)]
+
+
 def cards_for(state: dict, statuses: list[dict], now: datetime, *, track_sightings: bool = True) -> list[dict]:
     members = [Member(entry["source"], Listing(**row), entry["status"] == "stale")
                for entry in statuses
@@ -152,6 +163,7 @@ def cards_for(state: dict, statuses: list[dict], now: datetime, *, track_sightin
         cards.append({"name": primary.name, "links": list(links.values()),
                       "first_seen": first_seen, "recent": bool(fresh and first_seen >= cutoff),
                       "stale": not fresh, "facts": facts, "aliases": known, **combined,
+                      "sex_categories": sex_categories(listings),
                       "images": list(dict.fromkeys(image for row in listings for image in row.images))})
     cards.sort(key=lambda card: card["name"].casefold())
     cards.sort(key=lambda card: card["first_seen"], reverse=True)

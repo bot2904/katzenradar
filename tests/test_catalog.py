@@ -133,11 +133,14 @@ class CatalogTests(unittest.TestCase):
 
     def test_sos_bonded_pair_has_both_links(self):
         facts = {"Ort": "Graz"}
-        a = Listing("Pepper & Salt", "https://soskatze.at/node/2", facts=facts)
-        b = Listing("Salt & Pepper", "https://soskatze.at/node/1", facts=facts)
+        a = Listing("Pepper & Salt", "https://soskatze.at/node/2",
+                    sex="männlich", facts=facts)
+        b = Listing("Salt & Pepper", "https://soskatze.at/node/1",
+                    sex="weiblich", facts=facts)
         cards, _ = self.run_at([source("sos", [a, b])])
         self.assertEqual(len(cards), 1)
         self.assertEqual(len(cards[0]["links"]), 2)
+        self.assertEqual(cards[0]["sex_categories"], ["kater", "kaetzin"])
 
     def test_inline_listings_sharing_the_index_url_stay_separate(self):
         a = Listing("Luna", "https://cats.example/",
@@ -145,6 +148,38 @@ class CatalogTests(unittest.TestCase):
         b = Listing("Momo", a.url, source_id="momo", shared_url=True)
         cards, _ = self.run_at([source("cats", [a, b])])
         self.assertEqual(len(cards), 2)
+
+    def test_render_sex_filter_categorizes_structured_labels(self):
+        examples = [
+            ("MÄNNLICH (kastriert)", "kater"),
+            ("Kater", "kater"),
+            ("weiblich", "kaetzin"),
+            ("Kätzin", "kaetzin"),
+            ("weiblich & männlich", "kater kaetzin"),
+            ("w/m", "kater kaetzin"),
+            ("unbekannt", ""),
+            ("", ""),
+        ]
+        listings = [Listing(f"Katze {i}", f"https://cats.example/{i}",
+                            sex=label, description="Lebt mit einem Kater.")
+                    for i, (label, _) in enumerate(examples)]
+        cards, statuses = self.run_at([source("cats", listings)])
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp)
+            render(out, cards, [], statuses, START, photos=False)
+            page = BeautifulSoup(
+                (out / "index.html").read_text(), "html.parser")
+        options = [(option["value"], option.get_text())
+                   for option in page.select("#sex option")]
+        self.assertEqual(options, [("", "Alle"), ("kater", "Kater"),
+                                   ("kaetzin", "Kätzin")])
+        articles = {card.h3.get_text(): card for card in page.select("article")}
+        for listing, (label, category) in zip(listings, examples, strict=True):
+            article = articles[listing.name]
+            self.assertEqual(article["data-sex"], category)
+            if label:
+                self.assertEqual(article.select_one(".traits li").get_text(),
+                                 label)
 
     def test_render_escapes_upstream_content_and_can_disable_photos(self):
         cat = Listing("<script>bad()</script>", self.luna.url, [IMAGE])

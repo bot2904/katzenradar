@@ -41,12 +41,20 @@
             {% endfor %}
           </select>
         </label>
+        <label>Geschlecht
+          <select id="sex">
+            <option value="">Alle</option>
+            <option value="kater">Kater</option>
+            <option value="kaetzin">Kätzin</option>
+          </select>
+        </label>
         <label class="check"><input type="checkbox" id="recent"> Nur neu entdeckte</label>
         <p id="results" role="status"></p>
       </div>
       <div class="grid">
         {% for cat in cards %}
-        <article class="card" data-source="{{ cat.links | map(attribute='source.key') | unique | join(' ') }}" data-recent="{{ 'yes' if cat.recent else 'no' }}">
+        <article class="card" data-source="{{ cat.links | map(attribute='source.key') | unique | join(' ') }}"
+          data-sex="{{ cat.sex_categories | join(' ') }}" data-recent="{{ 'yes' if cat.recent else 'no' }}">
           {% if photos and cat.images %}
           <img class="photo" src="{{ cat.images[0] }}" loading="lazy" decoding="async" alt="Foto aus dem Inserat: {{ cat.name }}" width="480" height="320">
           {% endif %}
