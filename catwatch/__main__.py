@@ -1,24 +1,25 @@
 import argparse
 import logging
 import shutil
-from datetime import UTC, date, datetime
+from datetime import UTC, datetime
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
-from .catalog import AllSourcesFailed, archive_for, cards_for, load_state, refresh, save_state
+from .catalog import (
+    VIENNA, AllSourcesFailed, archive_for, cards_for, load_state, local_date,
+    refresh, save_state,
+)
 from .sources import SOURCES
 
 WEB = Path(__file__).resolve().parents[1] / "web"
-VIENNA = ZoneInfo("Europe/Vienna")
 
 
 def austria(iso: str, date_only: bool = False) -> str:
-    if date_only and len(iso) == 10:
-        return date.fromisoformat(iso).strftime("%d.%m.%Y")
+    if date_only:
+        return local_date(iso).strftime("%d.%m.%Y")
     local = datetime.fromisoformat(iso).astimezone(VIENNA)
-    return local.strftime("%d.%m.%Y" if date_only else "%d.%m.%Y, %H:%M %Z")
+    return local.strftime("%d.%m.%Y, %H:%M %Z")
 
 
 def render(output: Path, cards: list[dict], archive: list[dict], statuses: list[dict], now: datetime, photos: bool) -> None:

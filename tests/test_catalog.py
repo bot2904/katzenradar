@@ -216,6 +216,23 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(paragraph.get_text(), label)
                 self.assertEqual(paragraph.time["datetime"], iso)
         self.assertNotIn("Aufnahmedatum", articles["Lili"].get_text())
+        self.assertEqual(list(articles), ["Leo", "Luna", "Lili", "Momo"])
+
+    def test_sort_uses_vienna_calendar_dates_and_keeps_stale_cards_last(self):
+        published = Listing(
+            "Zora", "https://cats.example/zora", published_on="2026-06-02")
+        stale = Listing("Momo", "https://other.example/momo",
+                        published_on="2026-06-03")
+        self.run_at([source("cats", [published]), source("other", [stale])])
+        # 22:00 UTC on June 1 is already June 2 in Vienna.
+        with self.assertLogs("catwatch.catalog", level="ERROR"):
+            cards, _ = self.run_at(
+                [source("cats", [published, self.luna]),
+                 source("other", SourceError("Changed HTML"))],
+                START.replace(hour=22),
+            )
+        self.assertEqual([card["name"] for card in cards],
+                         ["Luna", "Zora", "Momo"])
 
     def test_render_escapes_upstream_content_and_can_disable_photos(self):
         cat = Listing("<script>bad()</script>", self.luna.url, [IMAGE])

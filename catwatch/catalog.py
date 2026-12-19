@@ -7,10 +7,12 @@ from dataclasses import asdict, dataclass
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
+from zoneinfo import ZoneInfo
 
 from .sources import Listing, PageReader, Source
 
 LOG = logging.getLogger(__name__)
+VIENNA = ZoneInfo("Europe/Vienna")
 
 SEX_PATTERNS = {
     "kater": re.compile(r"\b(?:kater|m(?:ä|ae|a)nnlich(?:e[mnrs]?)?|m|male)\b|♂"),
@@ -127,6 +129,12 @@ def card_date(listings: list[Listing], facts: dict[str, str], first_seen: str) -
     return admitted.isoformat(), "Aufgenommen am"
 
 
+def local_date(iso: str) -> date:
+    if len(iso) == 10:
+        return date.fromisoformat(iso)
+    return datetime.fromisoformat(iso).astimezone(VIENNA).date()
+
+
 def cards_for(state: dict, statuses: list[dict], now: datetime, *, track_sightings: bool = True) -> list[dict]:
     members = [Member(entry["source"], Listing(**row), entry["status"] == "stale")
                for entry in statuses
@@ -181,7 +189,7 @@ def cards_for(state: dict, statuses: list[dict], now: datetime, *, track_sightin
                       "sex_categories": sex_categories(listings),
                       "images": list(dict.fromkeys(image for row in listings for image in row.images))})
     cards.sort(key=lambda card: card["name"].casefold())
-    cards.sort(key=lambda card: card["first_seen"], reverse=True)
+    cards.sort(key=lambda card: local_date(card["display_date"]), reverse=True)
     cards.sort(key=lambda card: card["stale"])
     return cards
 
