@@ -15,6 +15,8 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from bs4 import BeautifulSoup, Tag
 
+from .health import description_signals
+
 LOG = logging.getLogger(__name__)
 
 
@@ -33,6 +35,12 @@ class Listing:
     source_id: str = ""
     shared_url: bool = False
     published_on: str = ""
+    # None also covers snapshots saved before full-text detection was added.
+    health: list[str] | None = None
+
+    def set_description(self, value: str, *, display: str | None = None) -> None:
+        self.health = description_signals(unescape(value))
+        self.description = excerpt(value if display is None else display)
 
 
 class SourceError(ValueError):
@@ -219,8 +227,9 @@ def graz(reader: PageReader, url: str) -> list[Listing]:
             facts = labels(paragraphs)
             facts.pop("Name", None)
             apply_facts(listing, facts)
-            listing.description = excerpt(" ".join(text(p) for p in paragraphs
-                                                   if ":" not in text(p)[:32]))
+            listing.set_description(
+                text(detail), display=" ".join(text(p) for p in paragraphs
+                                               if ":" not in text(p)[:32]))
             add_photos(listing, detail, detail_url)
         listings.append(listing)
     graz_publication_dates(reader, url, listings)
@@ -239,8 +248,8 @@ def graz(reader: PageReader, url: str) -> list[Listing]:
                 "id") else url
             listing = Listing(name, target, list(dict.fromkeys(
                 image for block in blocks for image in photos(url, block))),
-                excerpt(" ".join(map(text, blocks))),
                 source_id=heading.get("id") or name.casefold(), shared_url=target == url)
+            listing.set_description(" ".join(map(text, blocks)))
             apply_facts(listing, labels([p for block in blocks
                                         for p in ([block] if block.name == "p" else block.select("p"))]))
             listings.append(listing)
@@ -292,7 +301,7 @@ def land(reader: PageReader, url: str) -> list[Listing]:
         detail = reader.detail(detail_url, ".portfolio_category-katzen")
         if detail:
             body = detail.select_one(".pet-content")
-            listing.description = excerpt(text(body))
+            listing.set_description(text(body))
             facts = labels(detail.select(".animal-facts li"))
             facts.pop("Name", None)
             listing.age = facts.pop("Alter/Geschlecht", "")
@@ -338,7 +347,7 @@ def tiereck(reader: PageReader, url: str) -> list[Listing]:
             apply_facts(listing, facts)
             for heading in detail.select("h4"):
                 if text(heading).startswith("Über "):
-                    listing.description = excerpt(
+                    listing.set_description(
                         text(heading.parent).removeprefix(text(heading)).strip())
                     break
             slider = detail.select_one("#tieransicht_slider")
@@ -381,7 +390,7 @@ def sos(reader: PageReader, url: str) -> list[Listing]:
                 facts.pop("ID", None)
                 apply_facts(listing, facts)
                 description = text(detail.select_one(".field--name-body"))
-                listing.description = excerpt(description.split(
+                listing.set_description(description.split(
                     "Wenn ihr einer Katze ein neues Zuhause schenken möchtet", 1)[0])
                 add_photos(listing, detail, detail_url)
             else:
@@ -423,10 +432,10 @@ def arche(reader: PageReader, url: str) -> list[Listing]:
             display_url = f"{url}?kwm_pf_v=details&kwm_pf_id={pet_id}"
             images = [web_url(namespace, image.lstrip("/"), same_host=True)
                       for image in pet.get("Bilder") or []]
-            listing = Listing(clean(pet["Name"]), display_url, list(filter(None, images)), excerpt(description),
-                              clean(pet.get("Geschlecht")), clean(
-                                  pet.get("Rasse")), clean(pet.get("Alter")),
-                              source_id=pet_id)
+            listing = Listing(clean(pet["Name"]), display_url, list(filter(None, images)),
+                              sex=clean(pet.get("Geschlecht")), breed=clean(pet.get("Rasse")),
+                              age=clean(pet.get("Alter")), source_id=pet_id)
+            listing.set_description(description)
             keys = ("Geburtsdatum", "Kastriert", "Farbe",
                     "Aufenthaltsort", "Aufnahmedatum", "Merkmale")
             facts = {key: clean(pet.get(key)) for key in keys if pet.get(

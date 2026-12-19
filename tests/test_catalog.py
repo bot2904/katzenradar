@@ -181,6 +181,65 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(article.select_one(".traits li").get_text(),
                                  label)
 
+    def test_health_badges_distinguish_disclosures_from_test_results(self):
+        examples = [
+            ("Lara ist FIP-positiv.", {}, ["FIP-positiv"]),
+            ("Bei Adonis wurde FIP (Feline Infektiöse Peritonitis) positiv festgestellt.",
+             {}, ["FIP-positiv"]),
+            ("Aufgrund seiner FIP-positiven Diagnose gelten besondere Voraussetzungen.",
+             {}, ["FIP-positiv"]),
+            ("FIP-Status: positiv", {}, ["FIP-positiv"]),
+            ("Er leidet immer wieder unter einer idiopathischen Blasenentzündung (FIC).",
+             {}, ["FIC (Blasenentzündung)"]),
+            ("Aktuell bekomme ich noch keine dauerhaften Medikamente sondern nur Nierendiätfutter.",
+             {"Corona/FIP": "positiv", "FIV": "negativ"},
+             ["Nierendiät", "Corona/FIP-Test: positiv"]),
+            ("", {"Corona/FIP": "grenzwertig"},
+             ["Corona/FIP-Test: grenzwertig"]),
+            ("", {"FIV": "positiv", "FeLV": "POSITIV"},
+             ["FIV-Test: positiv", "FeLV-Test: positiv"]),
+            ("", {"Tests": "FIV: positiv; FeLV: negativ"},
+             ["FIV-Test: positiv"]),
+            ("Vermittlung zu einer bereits vorhandenen FIP-positiven Katze. "
+             "Der FIC-Test war negativ. Er braucht kein Nierendiätfutter.",
+             {"Tests": "FIV & FeLV neg.", "Corona/FIP": "nicht getestet"}, []),
+            ("Corona / FIP-Status: positiv. Er ist nicht FIV-positiv.", {}, []),
+        ]
+        listings = [Listing(f"Katze {i}", f"https://cats.example/{i}",
+                            description=description, facts=facts)
+                    for i, (description, facts, _) in enumerate(examples)]
+        cards, statuses = self.run_at([source("cats", listings)])
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp)
+            render(out, cards, [], statuses, START, photos=False)
+            page = BeautifulSoup(
+                (out / "index.html").read_text(), "html.parser")
+        articles = {card.h3.get_text(): card for card in page.select("article")}
+        for listing, (_, _, expected) in zip(listings, examples, strict=True):
+            with self.subTest(name=listing.name):
+                self.assertEqual([badge.get_text() for badge in
+                                  articles[listing.name].select(".health-badge")], expected)
+        self.assertIn("bestätigt keine FIP-Erkrankung",
+                      page.select_one(".health-note").get_text())
+
+    def test_health_badges_use_full_text_signals_and_ignore_stale_duplicates(self):
+        primary = Listing("Luna", self.luna.url, [IMAGE])
+        secondary = Listing("Luna", "https://other.example/luna", [IMAGE])
+        secondary.set_description("Sie leidet unter FIC.", display="Hallo!")
+        cards, statuses = self.run_at(
+            [source("cats", [primary]), source("other", [secondary])])
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "state.json"
+            save_state(path, self.state)
+            self.state = load_state(path)
+        card, = cards_for(self.state, statuses, START)
+        self.assertEqual(card["health_badges"], [
+                         ("FIC (Blasenentzündung)", "condition")])
+        with self.assertLogs("catwatch.catalog", level="ERROR"):
+            cards, _ = self.run_at(
+                [source("cats", [primary]), source("other", SourceError("Offline"))])
+        self.assertEqual(cards[0]["health_badges"], [])
+
     def test_render_prefers_source_dates_without_changing_first_seen(self):
         published = Listing(
             "Momo", "https://cats.example/momo", published_on="2024-10-28")

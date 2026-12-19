@@ -63,6 +63,22 @@ class SourceTests(unittest.TestCase):
                          ("4 Monate", "weiblich", "EKH"))
         self.assertNotIn("mail@example.com", str(entry))
 
+    def test_graz_detects_fic_after_the_display_excerpt(self):
+        url = SOURCES[0].url
+        cat = "https://katzenhilfe-graz.at/umami/"
+        reader = FixtureReader({url: """
+            <div class="wp-block-post-content">
+              <figure class="wp-block-image"><a href="/umami/">Foto</a><figcaption>Umami &amp; Usamy</figcaption></figure>
+            </div>""", cat: f"""
+            <div class="wp-block-post-content">
+              <p>{'Wir suchen gemeinsam ein Zuhause. ' * 20}</p>
+              <p>Er leidet immer wieder unter einer idiopathischen Blasenentzündung (FIC).</p>
+            </div>"""})
+        entry, = graz(reader, url)
+        self.assertNotIn("Blasenentzündung", entry.description)
+        self.assertTrue(entry.description.endswith("…"))
+        self.assertEqual(entry.health, ["fic"])
+
     def test_graz_publication_date_failure_does_not_drop_the_listing(self):
         url = SOURCES[0].url
         reader = FixtureReader({url: """

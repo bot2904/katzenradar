@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
+from .health import BADGES, description_signals, fact_signals
 from .sources import Listing, PageReader, Source
 
 LOG = logging.getLogger(__name__)
@@ -116,6 +117,15 @@ def sex_categories(listings: list[Listing]) -> list[str]:
             if pattern.search(labels)]
 
 
+def health_badges(listings: list[Listing]) -> list[tuple[str, str]]:
+    signals = set()
+    for row in listings:
+        signals.update(row.health if row.health is not None
+                       else description_signals(row.description))
+        signals.update(fact_signals(row.facts))
+    return [badge for code, badge in BADGES.items() if code in signals]
+
+
 def card_date(listings: list[Listing], facts: dict[str, str], first_seen: str) -> tuple[str, str]:
     for listing in listings:
         if listing.published_on:
@@ -187,6 +197,7 @@ def cards_for(state: dict, statuses: list[dict], now: datetime, *, track_sightin
                       "display_date": display_date, "date_label": date_label,
                       "stale": not fresh, "facts": facts, "aliases": known, **combined,
                       "sex_categories": sex_categories(listings),
+                      "health_badges": health_badges(listings),
                       "images": list(dict.fromkeys(image for row in listings for image in row.images))})
     cards.sort(key=lambda card: card["name"].casefold())
     cards.sort(key=lambda card: local_date(card["display_date"]), reverse=True)
