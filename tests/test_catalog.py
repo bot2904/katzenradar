@@ -219,8 +219,6 @@ class CatalogTests(unittest.TestCase):
             with self.subTest(name=listing.name):
                 self.assertEqual([badge.get_text() for badge in
                                   articles[listing.name].select(".health-badge")], expected)
-        self.assertIn("bestätigt keine FIP-Erkrankung",
-                      page.select_one(".health-note").get_text())
 
     def test_health_badges_use_full_text_signals_and_ignore_stale_duplicates(self):
         primary = Listing("Luna", self.luna.url, [IMAGE])

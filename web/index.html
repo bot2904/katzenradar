@@ -51,9 +51,6 @@
         <label class="check"><input type="checkbox" id="recent"> Nur neu entdeckte</label>
         <p id="results" role="status"></p>
       </div>
-      {% if cards | selectattr('health_badges') | first is defined %}
-      <p class="health-note">Gesundheitshinweise stammen aus den Inseraten. Ein Corona/FIP-Testergebnis bestätigt keine FIP-Erkrankung. Bei Gruppeninseraten können Hinweise einzelne Katzen betreffen.</p>
-      {% endif %}
       <div class="grid">
         {% for cat in cards %}
         <article class="card" data-source="{{ cat.links | map(attribute='source.key') | unique | join(' ') }}"
