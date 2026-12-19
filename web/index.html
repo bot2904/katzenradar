@@ -34,9 +34,9 @@
       <h2 id="listings">Ein Zuhause gesucht</h2>
       {% if cards %}
       <div id="filters" class="filters" hidden>
-        <label>Suche <input type="search" id="search" placeholder="Name, Rasse oder Ort"></label>
+        <label>Suche <input type="search" id="search" name="q" placeholder="Name, Rasse oder Ort"></label>
         <label>Quelle
-          <select id="source">
+          <select id="source" name="source">
             <option value="">Alle Quellen</option>
             {% for entry in statuses if entry.status not in ['link', 'failed'] %}
             <option value="{{ entry.source.key }}">{{ entry.source.name }}</option>
@@ -44,27 +44,37 @@
           </select>
         </label>
         <label>Geschlecht
-          <select id="sex">
+          <select id="sex" name="sex">
             <option value="">Alle</option>
             <option value="kater">Kater</option>
             <option value="kaetzin">Kätzin</option>
           </select>
         </label>
-        <label class="check"><input type="checkbox" id="recent"> Nur neu entdeckte</label>
+        <label>Ort laut Inserat
+          <select id="location" name="location">
+            <option value="">Alle Orte</option>
+            {% for location in locations %}
+            <option value="{{ location }}">{{ location }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="recent" name="recent" value="1"> Nur neu entdeckte</label>
         <p id="results" role="status"></p>
       </div>
       <div class="grid">
         {% for cat in cards %}
-        <article class="card" data-source="{{ cat.links | map(attribute='source.key') | unique | join(' ') }}"
+        <article class="card" id="{{ cat.id }}" aria-labelledby="{{ cat.id }}-name"
+          data-source="{{ cat.links | map(attribute='source.key') | unique | join(' ') }}" data-location="{{ cat.facts.get('Ort', '') }}"
           data-sex="{{ cat.sex_categories | join(' ') }}" data-recent="{{ 'yes' if cat.recent else 'no' }}">
           {% if photos and cat.images %}
           <img class="photo" src="{{ cat.images[0] }}" loading="lazy" decoding="async" alt="Foto aus dem Inserat: {{ cat.name }}" width="480" height="320">
           {% endif %}
           <div class="card-body">
             <div class="card-heading">
-              <h3>{{ cat.name }}</h3>
+              <h3 id="{{ cat.id }}-name">{{ cat.name }}</h3>
               {% if cat.recent %}<span class="badge" title="Entdeckt in der letzten Woche">Neu entdeckt</span>{% endif %}
               {% if cat.stale %}<span class="badge stale">Nicht aktualisiert</span>{% endif %}
+              <a class="permalink" href="./#{{ cat.id }}" aria-label="Direktlink: {{ cat.name }}">Direktlink</a>
             </div>
             {% if cat.sex or cat.age or cat.breed or cat.facts.get('Ort') or cat.health_badges %}
             <ul class="traits">
@@ -90,7 +100,7 @@
             <p class="date">{{ cat.date_label }} <time datetime="{{ cat.display_date }}">{{ cat.display_date | austria(true) }}</time></p>
             <ul class="links">
               {% for member in cat.links %}
-              <li><a href="{{ member.listing.url }}">{{ member.source.name }} ↗</a>{% if cat.links | length > 1 %} · {{ member.listing.name }}{% endif %}{% if member.stale %} · älterer Stand{% endif %}</li>
+              <li><a href="{{ member.listing.url }}" aria-label="{{ member.source.name }}: Originalinserat für {{ member.listing.name }}">{{ member.source.name }} <span aria-hidden="true">↗</span></a>{% if cat.links | length > 1 %} · {{ member.listing.name }}{% endif %}{% if member.stale %} · älterer Stand{% endif %}</li>
               {% endfor %}
             </ul>
           </div>
@@ -109,14 +119,15 @@
       {% if archive %}
       <div class="grid">
         {% for cat in archive %}
-        <article class="card archived">
+        <article class="card archived" id="{{ cat.id }}" aria-labelledby="{{ cat.id }}-name">
           {% if photos and cat.image %}
           <img class="photo" src="{{ cat.image }}" loading="lazy" decoding="async" alt="Foto aus dem früheren Inserat: {{ cat.name }}" width="480" height="320">
           {% endif %}
           <div class="card-body">
             <div class="card-heading">
-              <h3>{{ cat.name }}</h3>
+              <h3 id="{{ cat.id }}-name">{{ cat.name }}</h3>
               <span class="badge">Vermutlich vermittelt</span>
+              <a class="permalink" href="./#{{ cat.id }}" aria-label="Direktlink: {{ cat.name }}">Direktlink</a>
             </div>
             <p class="date">Nicht mehr gelistet seit <time datetime="{{ cat.disappeared_at }}">{{ cat.disappeared_at | austria(true) }}</time></p>
             <ul class="links">

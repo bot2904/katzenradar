@@ -391,9 +391,22 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(feed["sources"][1]["snapshot_at"], START.isoformat())
         self.assertNotIn("photo_url", first)
         self.assertNotIn("aliases", first)
+        card = page.find(id=first["id"])
+        self.assertEqual(card["aria-labelledby"], card.h3["id"])
+        self.assertEqual(card["data-location"], first["location"])
+        self.assertEqual(card.select_one(".permalink")
+                         ["href"], first["page_url"])
+        self.assertIn(luna.name, card.select_one(".links a")["aria-label"])
+        locations = [option["value"]
+                     for option in page.select("#location option")]
+        self.assertEqual(locations, ["", "Graz"])
         self.assertNotIn("archive", feed)
-        self.assertEqual([row["name"] for row in archive["archive"]], [gone.name])
-        self.assertEqual(archive["archive"][0]["disappeared_at"], now.isoformat())
+        self.assertEqual([row["name"]
+                         for row in archive["archive"]], [gone.name])
+        archived, = archive["archive"]
+        self.assertEqual(archived["disappeared_at"], now.isoformat())
+        self.assertEqual(page.find(id=archived["id"]).select_one(".permalink")["href"],
+                         archived["page_url"])
 
     def test_archive_rendered_below_listings_with_caveat_and_date(self):
         gone = Listing("<script>Luna</script>", self.luna.url, [IMAGE])

@@ -16,6 +16,7 @@ def write_feeds(output: Path, cards: list[dict], archive: list[dict],
         entry.update(
             {key: card[key] or None for key in ("sex", "age", "breed")})
         entry.update(
+            page_url=f"./#{card['id']}",
             location=card["facts"].get("Ort") or None,
             first_seen_at=card["first_seen"],
             health_badges=[{"label": label, "kind": kind}
@@ -39,6 +40,8 @@ def write_feeds(output: Path, cards: list[dict], archive: list[dict],
         "snapshot_at": entry["last_ok"],
     } for entry in statuses]
     archived = [{
+        "id": card["id"],
+        "page_url": f"./#{card['id']}",
         "name": card["name"],
         "disappeared_at": card["disappeared_at"],
         "sources": card["sources"],

@@ -123,6 +123,10 @@ def public_id(identity_key: str) -> str:
     return "katze-" + sha256(identity_key.encode("utf-8")).hexdigest()[:20]
 
 
+def archive_id(card: dict) -> str:
+    return "archiv-" + public_id(preferred_identity(set(card["aliases"]) or {card["name"]}))
+
+
 @dataclass
 class Member:
     source: Source

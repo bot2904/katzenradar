@@ -7,7 +7,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
 from .catalog import (
-    VIENNA, AllSourcesFailed, archive_for, cards_for, load_state, local_date,
+    VIENNA, AllSourcesFailed, archive_for, archive_id, cards_for, load_state, local_date,
     refresh, save_state,
 )
 from .feed import write_feeds
@@ -27,8 +27,12 @@ def render(output: Path, cards: list[dict], archive: list[dict], statuses: list[
     env = Environment(loader=FileSystemLoader(WEB), autoescape=select_autoescape(),
                       undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
     env.filters["austria"] = austria
+    archive = [{**card, "id": archive_id(card)} for card in archive]
+    locations = sorted({card["facts"]["Ort"] for card in cards if card["facts"].get("Ort")},
+                       key=lambda value: (value.casefold(), value))
     page = env.get_template("index.html").render(
         cards=cards, archive=archive, statuses=statuses, now=now.isoformat(), photos=photos,
+        locations=locations,
         current=sum(not card["stale"] for card in cards),
         recent=sum(card["recent"] for card in cards),
         attention=sum(status["status"] in {

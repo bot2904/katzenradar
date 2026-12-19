@@ -33,6 +33,8 @@ h2 { font: 700 1.85rem Georgia, serif; margin-block: 1rem; }
 #results { font-size: .86rem; margin: 0 0 .45rem auto; color: var(--muted); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; align-items: start; }
 .card { background: white; border: 1px solid var(--line); border-radius: .9rem; overflow: hidden; overflow-wrap: anywhere; }
+.card:target { scroll-margin-block: 1rem; outline: .14rem solid var(--accent); outline-offset: .15rem; }
+.permalink { margin-inline-start: auto; font-size: .82rem; }
 .photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--tint); }
 .card-body { padding: 1rem; }
 .card-heading, .traits { display: flex; flex-wrap: wrap; gap: .35rem .5rem; align-items: baseline; }

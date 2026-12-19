@@ -37,6 +37,8 @@ Each build publishes [listings.json](https://bot2904.github.io/katzenradar/listi
 - `first_seen_at` is tracked separately from `display_date`, whose `date_kind` is `published`, `intake`, or `first_seen`. `recent` uses the last seven days of first sightings, excluding stale cards.
 - `archive` contains listings no longer found at the monitored sources. `disappeared_at` records the first refresh that found them missing; it does not confirm adoption. Archive links go to the last known source overviews.
 
+The browser can share a filtered view by copying the address bar URL, for example [new female listings with Graz as the published location](https://bot2904.github.io/katzenradar/?sex=kaetzin&location=Graz&recent=1). Supported query parameters are `q` (text), `source` (source key), `sex` (`kater` or `kaetzin`), `location` (an exact listed location), and `recent=1`. Card links (`page_url` in the feeds) open the unfiltered catalog at that card; they can be resolved relative to the feed URL. Archived cards have their own links.
+
 ## Sources and failures
 
 Six sources are fetched: the two Katzenhilfe Graz pages, Arche Noah Graz, Landestierschutzverein (cats only), Tiereck Wolfsberg, and SOS Katze. **Willhaben is linked but not fetched** because its [robots.txt](https://www.willhaben.at/robots.txt) prohibits automated access without permission. Some shelter sources include listings outside Styria; check the location provided in the original listing.
