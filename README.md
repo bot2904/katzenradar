@@ -35,6 +35,8 @@ Six sources are fetched: the two Katzenhilfe Graz pages, Arche Noah Graz, Landes
 
 “New” means new to this index, not necessarily newly posted. Cards are deduplicated by original link, or by matching names and a shared photo URL, not by name alone. Joint listings stay together. The original source is authoritative for adoption, availability, and contact.
 
+Cards show the original page’s publication date for Katzenhilfe Graz or the shelter intake date for Arche Noah Graz when available. Neither date confirms how long the cat has been available for adoption. Other cards show when Katzenradar first saw the listing. The “Neu entdeckt” label still uses our first-seen date for all sources.
+
 The archive below the current listings shows cats we no longer find in any monitored listing, most recently removed first. “Vermutlich vermittelt” is an inference, not a confirmed adoption: a listing might be reserved or withdrawn. The date is the first refresh that found the listing missing, not the adoption date. Failed refreshes don't count as removals. When a matching listing returns, it leaves the archive and keeps its original first-seen date. The archive uses the previous saved snapshot as its baseline; older disappearances cannot be backfilled.
 
 A failed overview leaves that source's last snapshot visibly marked as stale; a failed individual detail page still leaves the index card visible with the metadata from the overview. A recognized empty overview replaces the old snapshot. If every source fails, the workflow stops without replacing the existing site or saving a new snapshot. Fetch errors are logged in the Actions build job. If a shelter updates its markup, adjust its adapter in [`catwatch/sources.py`](catwatch/sources.py) and the corresponding tests.

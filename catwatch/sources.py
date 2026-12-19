@@ -6,9 +6,11 @@ import re
 import time
 from html import unescape
 from dataclasses import dataclass, field
+from datetime import datetime
+from itertools import batched
 from typing import Callable
 from urllib.error import HTTPError
-from urllib.parse import quote, urljoin, urlsplit, urlunsplit
+from urllib.parse import quote, unquote, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from bs4 import BeautifulSoup, Tag
@@ -30,6 +32,7 @@ class Listing:
     # share the same index URL. Otherwise the canonical URL is the stable key.
     source_id: str = ""
     shared_url: bool = False
+    published_on: str = ""
 
 
 class SourceError(ValueError):
@@ -163,6 +166,39 @@ def apply_facts(listing: Listing, facts: dict[str, str]) -> None:
                           if value and not re.search(r"kontakt|telefon|e.?mail|adresse", key, re.I)})
 
 
+def graz_publication_dates(reader: PageReader, url: str, listings: list[Listing]) -> None:
+    # Query the individual WordPress pages, not the adoption overview.
+    by_path = {}
+    for listing in listings:
+        parts = urlsplit(listing.url)
+        path = unquote(parts.path).rstrip("/")
+        if path and not parts.query and not parts.fragment:
+            by_path[path] = listing
+    for paths in batched(by_path, 25):
+        query = urlencode({"slug": ",".join(path.rsplit("/", 1)[-1] for path in paths),
+                           "per_page": 25, "_fields": "link,date"})
+        endpoint = urljoin(url, "/wp-json/wp/v2/pages") + "?" + query
+        try:
+            rows = json.loads(reader.read(endpoint))
+            if not isinstance(rows, list):
+                raise SourceError("Expected a list of WordPress pages")
+        except (OSError, ValueError) as exc:
+            LOG.warning("Publication dates for %s: %s", url, exc)
+            continue
+        for row in rows:
+            if not isinstance(row, dict) or not all(isinstance(row.get(key), str) for key in ("link", "date")):
+                continue
+            try:
+                original = web_url(url, row["link"], same_host=True)
+                path = unquote(urlsplit(original).path).rstrip("/")
+                published_on = datetime.fromisoformat(
+                    row["date"]).date().isoformat()
+            except ValueError:
+                continue
+            if path in by_path:
+                by_path[path].published_on = published_on
+
+
 def graz(reader: PageReader, url: str) -> list[Listing]:
     content = require(reader.html(url), ".wp-block-post-content")
     if re.search(r"\b(?:keine externen Vermittlungsgesuche|keine Vermittlungstiere)\b", text(content), re.I):
@@ -187,6 +223,7 @@ def graz(reader: PageReader, url: str) -> list[Listing]:
                                                    if ":" not in text(p)[:32]))
             add_photos(listing, detail, detail_url)
         listings.append(listing)
+    graz_publication_dates(reader, url, listings)
     # External listings may also be posted as inline sections on the same page.
     if not listings and urlsplit(url).path == "/externe-vermittlung/":
         for heading in content.select(":scope > h2, :scope > h3"):

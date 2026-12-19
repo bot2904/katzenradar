@@ -1,7 +1,7 @@
 import argparse
 import logging
 import shutil
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -15,6 +15,8 @@ VIENNA = ZoneInfo("Europe/Vienna")
 
 
 def austria(iso: str, date_only: bool = False) -> str:
+    if date_only and len(iso) == 10:
+        return date.fromisoformat(iso).strftime("%d.%m.%Y")
     local = datetime.fromisoformat(iso).astimezone(VIENNA)
     return local.strftime("%d.%m.%Y" if date_only else "%d.%m.%Y, %H:%M %Z")
 

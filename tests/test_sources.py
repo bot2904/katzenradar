@@ -1,5 +1,6 @@
 import json
 import unittest
+from urllib.parse import parse_qs, urlsplit
 
 from bs4 import BeautifulSoup
 
@@ -7,11 +8,21 @@ from catwatch.sources import SOURCES, SourceError, arche, graz, land, sos, tiere
 
 
 class FixtureReader:
-    def __init__(self, pages=None, responses=None):
+    def __init__(self, pages=None, responses=None, wp_pages=None):
         self.pages = pages or {}
         self.responses = responses or {}
+        self.wp_pages = wp_pages
+        self.wp_queries = []
 
-    def read(self, url, data):
+    def read(self, url, data=None):
+        if data is None:
+            parts = urlsplit(url)
+            if parts.path != "/wp-json/wp/v2/pages":
+                raise AssertionError(f"Unexpected URL: {url}")
+            self.wp_queries.append(parse_qs(parts.query))
+            if isinstance(self.wp_pages, Exception):
+                raise self.wp_pages
+            return json.dumps(self.wp_pages or []).encode()
         return json.dumps(self.responses[data["page"]]).encode()
 
     def html(self, url):
@@ -34,24 +45,45 @@ class SourceTests(unittest.TestCase):
             <div class="wp-block-post-content">
               <p>Wir suchen gemeinsam ein Zuhause.</p>
               <p>Alter: 4 Monate<br>Geschlecht: weiblich<br>Art/Rasse: EKH<br>Kontakt: mail@example.com</p>
-            </div>"""})
+            </div>"""}, wp_pages=[
+            {"link": cat, "date": "2026-04-29T12:24:36",
+                "modified": "2026-05-01T10:00:00"},
+            {"link": "https://other.example/momo-und-lili/",
+             "date": "2026-05-01T10:00:00"},
+            {"link": cat, "date": "not a date"},
+        ])
         entry, = graz(reader, url)
         self.assertEqual(entry.name, "Momo & Lili")
         self.assertEqual(entry.url, cat)
+        self.assertEqual(entry.published_on, "2026-04-29")
+        self.assertEqual(reader.wp_queries[0]["slug"], ["momo-und-lili"])
         self.assertEqual(
             entry.images, ["https://katzenhilfe-graz.at/momo.jpg"])
         self.assertEqual((entry.age, entry.sex, entry.breed),
                          ("4 Monate", "weiblich", "EKH"))
         self.assertNotIn("mail@example.com", str(entry))
 
+    def test_graz_publication_date_failure_does_not_drop_the_listing(self):
+        url = SOURCES[0].url
+        reader = FixtureReader({url: """
+            <div class="wp-block-post-content">
+              <figure class="wp-block-image"><a href="/lili/">Foto</a><figcaption>Lili</figcaption></figure>
+            </div>"""}, wp_pages=OSError("API unavailable"))
+        with self.assertLogs("catwatch.sources", level="WARNING"):
+            entry, = graz(reader, url)
+        self.assertEqual((entry.name, entry.published_on), ("Lili", ""))
+
     def test_external_empty_inline_and_unrecognized(self):
         url = SOURCES[1].url
         empty = "<div class='wp-block-post-content'>Aktuell gibt es keine externen Vermittlungsgesuche.</div>"
         self.assertEqual(graz(FixtureReader({url: empty}), url), [])
         inline = "<div class='wp-block-post-content'><h2>Luna</h2><p>Alter: 2 Jahre</p></div>"
-        entry, = graz(FixtureReader({url: inline}), url)
+        reader = FixtureReader({url: inline})
+        entry, = graz(reader, url)
         self.assertEqual(
             (entry.name, entry.age, entry.shared_url), ("Luna", "2 Jahre", True))
+        self.assertEqual(entry.published_on, "")
+        self.assertFalse(reader.wp_queries)
         with self.assertRaises(SourceError):
             graz(FixtureReader(
                 {url: "<div class='wp-block-post-content'>Umbau</div>"}), url)
@@ -59,13 +91,14 @@ class SourceTests(unittest.TestCase):
     def test_arche_uses_all_pages_and_skips_reserved(self):
         url = SOURCES[2].url
         pet = {"Id": 42, "TierartId": "2", "Name": "Susi", "BeschreibungNurText": "sch&ouml;n",
-               "Bilder": ["/images/animals/42/Pet 1.jpg"], "Rasse": "EKH"}
+               "Bilder": ["/images/animals/42/Pet 1.jpg"], "Rasse": "EKH", "Aufnahmedatum": "2026-04-05"}
         reserved = {**pet, "Id": 5, "Reserviert": "1"}
         reader = FixtureReader(responses={1: {"petsPage": [reserved], "pageCount": 2},
                                           2: {"petsPage": [pet], "pageCount": 2}})
         entry, = arche(reader, url)
         self.assertIn("kwm_pf_id=42", entry.url)
         self.assertEqual(entry.description, "schön")
+        self.assertEqual(entry.facts["Aufnahmedatum"], "2026-04-05")
         self.assertTrue(entry.images[0].endswith(
             "/Tier-Management/images/animals/42/Pet%201.jpg"))
         self.assertEqual(

@@ -181,6 +181,42 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(article.select_one(".traits li").get_text(),
                                  label)
 
+    def test_render_prefers_source_dates_without_changing_first_seen(self):
+        published = Listing(
+            "Momo", "https://cats.example/momo", published_on="2024-10-28")
+        admitted = Listing("Lili", "https://cats.example/lili",
+                           facts={"Aufnahmedatum": "2026-04-05"})
+        invalid = Listing("Leo", "https://cats.example/leo",
+                          facts={"Aufnahmedatum": "0000-00-00"})
+        cards, statuses = self.run_at(
+            [source("cats", [published, admitted, self.luna, invalid])])
+        self.assertTrue(
+            all(card["recent"] and card["first_seen"] == START.isoformat() for card in cards))
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp)
+            path = out / "state.json"
+            save_state(path, self.state)
+            now = START + timedelta(days=8)
+            cards = cards_for(load_state(path), statuses, now)
+            self.assertFalse(any(card["recent"] for card in cards))
+            render(out, cards, [], statuses, now, photos=False)
+            page = BeautifulSoup(
+                (out / "index.html").read_text(), "html.parser")
+
+        articles = {card.h3.get_text(): card for card in page.select("article")}
+        expected = {
+            "Momo": ("Seite veröffentlicht am 28.10.2024", "2024-10-28"),
+            "Lili": ("Aufgenommen am 05.04.2026", "2026-04-05"),
+            "Luna": ("Erstmals gesehen am 01.06.2026", START.isoformat()),
+            "Leo": ("Erstmals gesehen am 01.06.2026", START.isoformat()),
+        }
+        for name, (label, iso) in expected.items():
+            with self.subTest(name=name):
+                paragraph = articles[name].select_one(".date")
+                self.assertEqual(paragraph.get_text(), label)
+                self.assertEqual(paragraph.time["datetime"], iso)
+        self.assertNotIn("Aufnahmedatum", articles["Lili"].get_text())
+
     def test_render_escapes_upstream_content_and_can_disable_photos(self):
         cat = Listing("<script>bad()</script>", self.luna.url, [IMAGE])
         cards, statuses = self.run_at([source("cats", [cat])])

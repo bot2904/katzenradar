@@ -82,7 +82,7 @@
               </dl>
             </details>
             {% endif %}
-            <p class="date">Erstmals gesehen am <time datetime="{{ cat.first_seen }}">{{ cat.first_seen | austria(true) }}</time></p>
+            <p class="date">{{ cat.date_label }} <time datetime="{{ cat.display_date }}">{{ cat.display_date | austria(true) }}</time></p>
             <ul class="links">
               {% for member in cat.links %}
               <li><a href="{{ member.listing.url }}">{{ member.source.name }} ↗</a>{% if cat.links | length > 1 %} · {{ member.listing.name }}{% endif %}{% if member.stale %} · älterer Stand{% endif %}</li>

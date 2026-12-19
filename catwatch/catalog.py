@@ -4,7 +4,7 @@ import json
 import logging
 import re
 from dataclasses import asdict, dataclass
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
@@ -114,6 +114,19 @@ def sex_categories(listings: list[Listing]) -> list[str]:
             if pattern.search(labels)]
 
 
+def card_date(listings: list[Listing], facts: dict[str, str], first_seen: str) -> tuple[str, str]:
+    for listing in listings:
+        if listing.published_on:
+            return listing.published_on, "Seite veröffentlicht am"
+    # The PetFinder API exposes the intake date, not the start of adoption availability.
+    try:
+        admitted = date.fromisoformat(facts.get("Aufnahmedatum", ""))
+    except ValueError:
+        return first_seen, "Erstmals gesehen am"
+    del facts["Aufnahmedatum"]  # Avoid repeating the date in the details.
+    return admitted.isoformat(), "Aufgenommen am"
+
+
 def cards_for(state: dict, statuses: list[dict], now: datetime, *, track_sightings: bool = True) -> list[dict]:
     members = [Member(entry["source"], Listing(**row), entry["status"] == "stale")
                for entry in statuses
@@ -156,12 +169,14 @@ def cards_for(state: dict, statuses: list[dict], now: datetime, *, track_sightin
         facts = {}
         for row in reversed(listings):
             facts.update(row.facts)
+        display_date, date_label = card_date(listings, facts, first_seen)
         links = {}
         for member in group:
             links.setdefault(
                 (member.source.key, url_key(member.listing.url)), member)
         cards.append({"name": primary.name, "links": list(links.values()),
                       "first_seen": first_seen, "recent": bool(fresh and first_seen >= cutoff),
+                      "display_date": display_date, "date_label": date_label,
                       "stale": not fresh, "facts": facts, "aliases": known, **combined,
                       "sex_categories": sex_categories(listings),
                       "images": list(dict.fromkeys(image for row in listings for image in row.images))})
