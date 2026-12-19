@@ -5,7 +5,7 @@
     "feature",
     "cat-shelters"
   ],
-  "status": "open",
+  "status": "closed",
   "created_at": "2026-12-18T23:39:16.789Z"
 }
 
@@ -25,9 +25,9 @@ Monitor adoptable cats from Graz and Styrian listings and publish a static Germa
 - Show currently available listings with photos where available, metadata, the original listing, and source freshness. Handle missing fields and keep joint listings together.
 - Deduplicate conservatively. Persist first-seen dates across scheduled runs and do not mark a known listing as new when it reappears.
 - If one source fails, keep its previous snapshot visibly marked as stale and update the rest. If every source fails, keep the existing deployment. Log errors in GitHub Actions.
-- Include local preview and deployment instructions. Live deployment requires a GitHub repository with Pages enabled.
+- Include local preview and deployment instructions in `README.md`.
 
-## Implementation
-- Added the German-language static catalog and the GitHub Pages workflow, scheduled at 06:17 and 18:17 Vienna time with manual dispatch.
-- Verified all six fetchable sources live (48 deduplicated listing cards), 14 offline tests, and state branch creation and restoration against an isolated Git remote.
-- Publication has not been run: this checkout has no GitHub remote. See `README.md` for push, Pages setup, and first dispatch.
+## Verification
+- Verified all six fetchable sources live, 14 offline tests, and state branch creation and restoration against an isolated Git remote.
+- Enabled GitHub Pages with GitHub Actions and enforced HTTPS. The [first run](https://github.com/bot2904/katzenradar/actions/runs/50415506225) succeeded; [Katzenradar](https://bot2904.github.io/katzenradar/) served 48 listings.
+- Scheduled refreshes are configured at 06:17 and 18:17 Vienna time with manual dispatch.
