@@ -63,14 +63,14 @@
               <h3>{{ cat.name }}</h3>
               {% if cat.recent %}<span class="badge" title="Entdeckt in der letzten Woche">Neu entdeckt</span>{% endif %}
               {% if cat.stale %}<span class="badge stale">Nicht aktualisiert</span>{% endif %}
-              {% for label, kind in cat.health_badges %}
-              <span class="badge health-badge{% if kind == 'test' %} health-test{% endif %}">{{ label }}</span>
-              {% endfor %}
             </div>
-            {% if cat.sex or cat.age or cat.breed or cat.facts.get('Ort') %}
+            {% if cat.sex or cat.age or cat.breed or cat.facts.get('Ort') or cat.health_badges %}
             <ul class="traits">
               {% for value in [cat.sex, cat.age, cat.breed, cat.facts.get('Ort')] if value %}
               <li>{{ value }}</li>
+              {% endfor %}
+              {% for label, kind in cat.health_badges %}
+              <li class="badge health-badge{% if kind == 'test' %} health-test{% endif %}">{{ label }}</li>
               {% endfor %}
             </ul>
             {% endif %}

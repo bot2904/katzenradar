@@ -206,6 +206,8 @@ class CatalogTests(unittest.TestCase):
             ("Corona / FIP-Status: positiv. Er ist nicht FIV-positiv.", {}, []),
         ]
         listings = [Listing(f"Katze {i}", f"https://cats.example/{i}",
+                            sex="weiblich" if i == 0 else "",
+                            age="7 Monate" if i == 0 else "",
                             description=description, facts=facts)
                     for i, (description, facts, _) in enumerate(examples)]
         cards, statuses = self.run_at([source("cats", listings)])
@@ -217,8 +219,14 @@ class CatalogTests(unittest.TestCase):
         articles = {card.h3.get_text(): card for card in page.select("article")}
         for listing, (_, _, expected) in zip(listings, examples, strict=True):
             with self.subTest(name=listing.name):
+                article = articles[listing.name]
+                traits = [value for value in (
+                    listing.sex, listing.age) if value]
+                self.assertEqual([item.get_text() for item in article.select(".traits > li")],
+                                 traits + expected)
                 self.assertEqual([badge.get_text() for badge in
-                                  articles[listing.name].select(".health-badge")], expected)
+                                  article.select(".traits > .health-badge")], expected)
+                self.assertIsNone(article.select_one(".card-heading .health-badge"))
 
     def test_health_badges_use_full_text_signals_and_ignore_stale_duplicates(self):
         primary = Listing("Luna", self.luna.url, [IMAGE])
