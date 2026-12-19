@@ -3,6 +3,8 @@
 import json
 from pathlib import Path
 
+from .catalog import RECENT_DAYS
+
 
 def write_feeds(output: Path, cards: list[dict], archive: list[dict],
                 statuses: list[dict], refreshed_at: str, photos: bool) -> None:
@@ -48,9 +50,23 @@ def write_feeds(output: Path, cards: list[dict], archive: list[dict],
         **({"photo_url": card["image"]} if photos and card["image"] else {}),
     } for card in archive]
     for name, feed in (
-        ("listings.json", {**header, "sources": sources, "listings": entries,
-                           "archive_url": "archive.json"}),
-        ("archive.json", {**header, "archive": archived}),
+        ("listings.json", {
+            **header, "sources": sources, "listings": entries,
+            "archive_url": "archive.json", "recent_window_days": RECENT_DAYS,
+            "notes": {
+                "availability": "The catalog does not verify availability. Check the original listing or shelter.",
+                "recent": "First seen by Katzenradar within the window and not stale; not necessarily newly posted.",
+                "stale": "Retained from an older source snapshot after a failed refresh.",
+                "location": "Explicitly listed location, or null if unknown. Do not infer it from the shelter address.",
+            },
+        }),
+        ("archive.json", {
+            **header, "archive": archived,
+            "notes": {
+                "disappeared_at": "First refresh that no longer found the listing; not an adoption date.",
+                "adoption": "Adoption is unconfirmed. The listing may have been reserved or withdrawn.",
+            },
+        }),
     ):
         (output / name).write_text(
             json.dumps(feed, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")

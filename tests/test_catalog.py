@@ -314,6 +314,9 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(paragraph.get_text(), label)
                 self.assertEqual(paragraph.time["datetime"], iso)
         self.assertNotIn("Aufnahmedatum", articles["Lili"].get_text())
+        self.assertEqual(articles["Lili"].select(".date time")[
+                         1]["datetime"], START.isoformat())
+        self.assertEqual(len(articles["Luna"].select(".date time")), 1)
         self.assertEqual(list(articles), ["Leo", "Luna", "Lili", "Momo"])
 
     def test_sort_uses_vienna_calendar_dates_and_keeps_stale_cards_last(self):
@@ -371,6 +374,18 @@ class CatalogTests(unittest.TestCase):
 
         self.assertEqual(feed["schema_version"], 1)
         self.assertEqual(feed["refreshed_at"], now.isoformat())
+        self.assertEqual(feed["recent_window_days"], 7)
+        self.assertIn("does not verify availability",
+                      feed["notes"]["availability"])
+        self.assertIn("not necessarily newly posted", feed["notes"]["recent"])
+        self.assertIn("unconfirmed", archive["notes"]["adoption"])
+        notes = page.select(
+            'section[aria-labelledby="listings"] .catalog-meta')
+        self.assertEqual(notes[0].time["datetime"], feed["refreshed_at"])
+        self.assertIn("direkt beim Verein prüfen", notes[0].get_text())
+        self.assertIn("nicht neu veröffentlicht", notes[1].get_text())
+        self.assertIn("älteren Quellenstand", notes[1].get_text())
+        self.assertIn("Aufenthaltsort unbekannt", notes[1].get_text())
         self.assertIsNotNone(page.select_one('a[href="listings.json"]'))
         self.assertEqual([row["name"] for row in feed["listings"]],
                          [html.h3.get_text() for html in page.select("article[data-source]")])
@@ -420,9 +435,11 @@ class CatalogTests(unittest.TestCase):
                    statuses, day, photos=False)
             page = BeautifulSoup(
                 (out / "index.html").read_text(), "html.parser")
-        self.assertEqual([card.h3.get_text() for card in page.select("article.card")], ["Momo", gone.name])
+        self.assertEqual([card.h3.get_text() for card in page.select(
+            "article.card")], ["Momo", gone.name])
         archive = page.select_one("#archiv")
-        self.assertIn("Vermutlich vermittelt", archive.get_text())
+        self.assertEqual(archive.select_one(".badge").get_text(), "Nicht mehr gelistet")
+        self.assertIn("kein Vermittlungsdatum", archive.get_text())
         self.assertIn("reserviert", archive.get_text())
         self.assertEqual(archive.select_one("time")["datetime"], day.isoformat())
         self.assertFalse(archive.select("article img, article script, article[data-source]"))

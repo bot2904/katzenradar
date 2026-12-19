@@ -7,7 +7,8 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
 from .catalog import (
-    VIENNA, AllSourcesFailed, archive_for, archive_id, cards_for, load_state, local_date,
+    RECENT_DAYS, VIENNA, AllSourcesFailed, archive_for, archive_id, cards_for,
+    load_state, local_date,
     refresh, save_state,
 )
 from .feed import write_feeds
@@ -35,6 +36,7 @@ def render(output: Path, cards: list[dict], archive: list[dict], statuses: list[
         locations=locations,
         current=sum(not card["stale"] for card in cards),
         recent=sum(card["recent"] for card in cards),
+        recent_days=RECENT_DAYS,
         attention=sum(status["status"] in {
                       "stale", "failed", "partial"} for status in statuses),
     )

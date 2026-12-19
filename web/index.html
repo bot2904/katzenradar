@@ -18,7 +18,7 @@
       <p>Wer sucht gerade ein Zuhause? Hier findest du Inserate der Tierschutzvereine auf einen Blick.</p>
       <ul class="stats">
         <li><strong>{{ current }}</strong> aktuelle Inserate</li>
-        <li><strong>{{ recent }}</strong> in den letzten 7 Tagen entdeckt</li>
+        <li><strong>{{ recent }}</strong> in den letzten {{ recent_days }} Tagen entdeckt</li>
         {% if archive %}<li><a href="#archiv">Archiv ({{ archive | length }})</a></li>{% endif %}
         <li><a href="#quellen">Quellen &amp; Stand</a></li>
         <li><a href="listings.json">Inserate als JSON</a></li>
@@ -32,6 +32,8 @@
     {% endif %}
     <section aria-labelledby="listings">
       <h2 id="listings">Ein Zuhause gesucht</h2>
+      <p class="catalog-meta"><strong>Katalogstand:</strong> <time datetime="{{ now }}">{{ now | austria }}</time>. Verfügbarkeit bitte direkt beim Verein prüfen; der Katalog bestätigt sie nicht. <a href="#quellen">Stand je Quelle</a></p>
+      <p class="catalog-meta">„Neu entdeckt“ heißt: von Katzenradar in den letzten {{ recent_days }} Tagen erstmals gesehen, nicht neu veröffentlicht. „Nicht aktualisiert“ kennzeichnet einen älteren Quellenstand. Fehlt der Ort im Inserat, ist der Aufenthaltsort unbekannt.</p>
       {% if cards %}
       <div id="filters" class="filters" hidden>
         <label>Suche <input type="search" id="search" name="q" placeholder="Name, Rasse oder Ort"></label>
@@ -72,7 +74,7 @@
           <div class="card-body">
             <div class="card-heading">
               <h3 id="{{ cat.id }}-name">{{ cat.name }}</h3>
-              {% if cat.recent %}<span class="badge" title="Entdeckt in der letzten Woche">Neu entdeckt</span>{% endif %}
+              {% if cat.recent %}<span class="badge" title="Von Katzenradar in den letzten {{ recent_days }} Tagen erstmals gesehen">Neu entdeckt</span>{% endif %}
               {% if cat.stale %}<span class="badge stale">Nicht aktualisiert</span>{% endif %}
               <a class="permalink" href="./#{{ cat.id }}" aria-label="Direktlink: {{ cat.name }}">Direktlink</a>
             </div>
@@ -98,6 +100,9 @@
             </details>
             {% endif %}
             <p class="date">{{ cat.date_label }} <time datetime="{{ cat.display_date }}">{{ cat.display_date | austria(true) }}</time></p>
+            {% if cat.date_kind != 'first_seen' %}
+            <p class="date">Erstmals von Katzenradar gesehen am <time datetime="{{ cat.first_seen }}">{{ cat.first_seen | austria(true) }}</time></p>
+            {% endif %}
             <ul class="links">
               {% for member in cat.links %}
               <li><a href="{{ member.listing.url }}" aria-label="{{ member.source.name }}: Originalinserat für {{ member.listing.name }}">{{ member.source.name }} <span aria-hidden="true">↗</span></a>{% if cat.links | length > 1 %} · {{ member.listing.name }}{% endif %}{% if member.stale %} · älterer Stand{% endif %}</li>
@@ -114,7 +119,7 @@
     </section>
     <section class="archive" id="archiv" aria-labelledby="archive-title">
       <h2 id="archive-title">Nicht mehr gelistet</h2>
-      <p>Wir haben diese Inserate beim angegebenen Abruf nicht mehr gefunden. Die Katzen könnten vermittelt oder reserviert sein, oder das Inserat wurde zurückgezogen.</p>
+      <p>Das Datum zeigt, wann Katzenradar das Inserat erstmals nicht mehr gefunden hat. Es ist kein Vermittlungsdatum: Die Katze könnte vermittelt oder reserviert sein, oder das Inserat wurde zurückgezogen.</p>
       <p><a href="archive.json">Archiv als JSON</a></p>
       {% if archive %}
       <div class="grid">
@@ -126,7 +131,7 @@
           <div class="card-body">
             <div class="card-heading">
               <h3 id="{{ cat.id }}-name">{{ cat.name }}</h3>
-              <span class="badge">Vermutlich vermittelt</span>
+              <span class="badge">Nicht mehr gelistet</span>
               <a class="permalink" href="./#{{ cat.id }}" aria-label="Direktlink: {{ cat.name }}">Direktlink</a>
             </div>
             <p class="date">Nicht mehr gelistet seit <time datetime="{{ cat.disappeared_at }}">{{ cat.disappeared_at | austria(true) }}</time></p>

@@ -15,6 +15,7 @@ from .sources import Listing, PageReader, Source
 
 LOG = logging.getLogger(__name__)
 VIENNA = ZoneInfo("Europe/Vienna")
+RECENT_DAYS = 7
 DATE_LABELS = {
     "published": "Seite veröffentlicht am",
     "intake": "Aufgenommen am",
@@ -191,7 +192,7 @@ def cards_for(state: dict, statuses: list[dict], now: datetime, *, track_sightin
         groups.setdefault(root(index), []).append(index)
 
     history = state["history"]
-    cutoff = (now - timedelta(days=7)).isoformat()
+    cutoff = (now - timedelta(days=RECENT_DAYS)).isoformat()
     cards = []
     card_ids = state.setdefault(
         "card_ids", {}) if track_sightings else state.get("card_ids", {})
