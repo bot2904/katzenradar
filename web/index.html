@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Katzen zur Adoption von Tierschutzvereinen in Graz und der Steiermark finden.">
+  <title>Katzenradar · Graz &amp; Steiermark</title>
+  <link rel="stylesheet" href="site.css">
+  <script defer src="filter.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Vermittlung · Graz &amp; Steiermark</p>
+      <h1>Katzenradar</h1>
+      <p>Wer sucht gerade ein Zuhause? Hier findest du Inserate der Tierschutzvereine auf einen Blick.</p>
+      <ul class="stats">
+        <li><strong>{{ current }}</strong> aktuelle Inserate</li>
+        <li><strong>{{ recent }}</strong> in den letzten 7 Tagen entdeckt</li>
+        <li><a href="#quellen">Quellen &amp; Stand</a></li>
+      </ul>
+    </div>
+  </header>
+  <main class="wrap">
+    {% if attention %}
+    <p class="notice">Bei {{ attention }} {{ 'Quelle' if attention == 1 else 'Quellen' }} war der Abruf nicht vollständig.
+      Ältere Inserate sind gekennzeichnet. <a href="#quellen">Zum Quellenstatus</a></p>
+    {% endif %}
+    <section aria-labelledby="listings">
+      <h2 id="listings">Ein Zuhause gesucht</h2>
+      {% if cards %}
+      <div id="filters" class="filters" hidden>
+        <label>Suche <input type="search" id="search" placeholder="Name, Rasse oder Ort"></label>
+        <label>Quelle
+          <select id="source">
+            <option value="">Alle Quellen</option>
+            {% for entry in statuses if entry.status not in ['link', 'failed'] %}
+            <option value="{{ entry.source.key }}">{{ entry.source.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="recent"> Nur neu entdeckte</label>
+        <p id="results" role="status"></p>
+      </div>
+      <div class="grid">
+        {% for cat in cards %}
+        <article class="card" data-source="{{ cat.links | map(attribute='source.key') | unique | join(' ') }}" data-recent="{{ 'yes' if cat.recent else 'no' }}">
+          {% if photos and cat.images %}
+          <img class="photo" src="{{ cat.images[0] }}" loading="lazy" decoding="async" alt="Foto aus dem Inserat: {{ cat.name }}" width="480" height="320">
+          {% endif %}
+          <div class="card-body">
+            <div class="card-heading">
+              <h3>{{ cat.name }}</h3>
+              {% if cat.recent %}<span class="badge">Neu entdeckt</span>{% endif %}
+              {% if cat.stale %}<span class="badge stale">Nicht aktualisiert</span>{% endif %}
+            </div>
+            {% if cat.sex or cat.age or cat.breed or cat.facts.get('Ort') %}
+            <ul class="traits">
+              {% for value in [cat.sex, cat.age, cat.breed, cat.facts.get('Ort')] if value %}
+              <li>{{ value }}</li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+            {% if cat.description %}<p class="description">{{ cat.description }}</p>{% endif %}
+            {% if cat.facts %}
+            <details>
+              <summary>Steckbrief</summary>
+              <dl class="facts">
+                {% for key, value in cat.facts.items() %}
+                <dt>{{ key }}</dt><dd>{{ value }}</dd>
+                {% endfor %}
+              </dl>
+            </details>
+            {% endif %}
+            <p class="date">Erstmals gesehen am <time datetime="{{ cat.first_seen }}">{{ cat.first_seen | austria(true) }}</time></p>
+            <ul class="links">
+              {% for member in cat.links %}
+              <li><a href="{{ member.listing.url }}">{{ member.source.name }} ↗</a>{% if cat.links | length > 1 %} · {{ member.listing.name }}{% endif %}{% if member.stale %} · älterer Stand{% endif %}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <p id="nothing" class="notice" hidden>Keine Inserate passen zu dieser Auswahl.</p>
+      {% else %}
+      <p class="notice">Keine Inserate bei den erfolgreich geprüften Quellen gefunden.</p>
+      {% endif %}
+    </section>
+    <section class="sources" id="quellen" aria-labelledby="sources-title">
+      <h2 id="sources-title">Quellen &amp; Stand</h2>
+      <p>Letzter Abruf: <time datetime="{{ now }}">{{ now | austria }}</time>. Bitte prüfe die Verfügbarkeit direkt beim Verein. Einige Quellen listen auch Katzen außerhalb der Steiermark.</p>
+      <ul>
+        {% for entry in statuses %}
+        <li>
+          <a href="{{ entry.source.url }}">{{ entry.source.name }}</a>
+          <span>
+            {% if entry.status == 'link' %}Externer Link · kein automatischer Abruf
+            {% elif entry.status == 'failed' %}Abruf fehlgeschlagen · noch keine Daten
+            {% elif entry.status == 'stale' %}Abruf fehlgeschlagen · Stand {{ entry.last_ok | austria }}
+            {% elif entry.status == 'partial' %}Aktualisiert · einzelne Steckbriefe konnten nicht geladen werden
+            {% else %}Aktualisiert{% endif %}
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    <footer>Texte und Fotos stammen aus den verlinkten Originalinseraten. Kontakt und Vermittlung erfolgen direkt über die jeweilige Quelle.</footer>
+  </main>
+</body>
+</html>
