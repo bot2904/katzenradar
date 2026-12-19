@@ -6,6 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Katzen zur Adoption von Tierschutzvereinen in Graz und der Steiermark finden.">
   <title>Katzenradar · Graz &amp; Steiermark</title>
+  <link rel="alternate" type="application/json" href="listings.json" title="Inserate als JSON">
   <link rel="stylesheet" href="site.css">
   <script defer src="filter.js"></script>
 </head>
@@ -20,6 +21,7 @@
         <li><strong>{{ recent }}</strong> in den letzten 7 Tagen entdeckt</li>
         {% if archive %}<li><a href="#archiv">Archiv ({{ archive | length }})</a></li>{% endif %}
         <li><a href="#quellen">Quellen &amp; Stand</a></li>
+        <li><a href="listings.json">Inserate als JSON</a></li>
       </ul>
     </div>
   </header>
@@ -103,6 +105,7 @@
     <section class="archive" id="archiv" aria-labelledby="archive-title">
       <h2 id="archive-title">Nicht mehr gelistet</h2>
       <p>Wir haben diese Inserate beim angegebenen Abruf nicht mehr gefunden. Die Katzen könnten vermittelt oder reserviert sein, oder das Inserat wurde zurückgezogen.</p>
+      <p><a href="archive.json">Archiv als JSON</a></p>
       {% if archive %}
       <div class="grid">
         {% for cat in archive %}

@@ -10,6 +10,7 @@ from .catalog import (
     VIENNA, AllSourcesFailed, archive_for, cards_for, load_state, local_date,
     refresh, save_state,
 )
+from .feed import write_feeds
 from .sources import SOURCES
 
 WEB = Path(__file__).resolve().parents[1] / "web"
@@ -37,11 +38,12 @@ def render(output: Path, cards: list[dict], archive: list[dict], statuses: list[
     for name in ("site.css", "filter.js"):
         shutil.copyfile(WEB / name, output / name)
     (output / "index.html").write_text(page, encoding="utf-8")
+    write_feeds(output, cards, archive, statuses, now.isoformat(), photos)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Refresh the adoption catalog and build static HTML.")
+        description="Refresh the adoption catalog and build static HTML and JSON.")
     parser.add_argument("--state", type=Path, default=Path(".cat-state.json"))
     parser.add_argument("--output", type=Path, default=Path("dist"))
     parser.add_argument("--no-photos", action="store_true",

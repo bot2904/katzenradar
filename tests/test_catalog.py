@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from datetime import UTC, datetime, timedelta
@@ -130,6 +131,38 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(len(merged["links"]), 2)
         self.assertEqual(merged["breed"], "EKH")
         self.assertEqual(len(single["links"]), 1)
+
+    def test_public_id_survives_reload_and_a_change_of_original_links(self):
+        luna = Listing("Luna", self.luna.url, [IMAGE])
+        duplicate = Listing("Luna", "https://aa.example/luna", [IMAGE])
+        cards, _ = self.run_at([source("cats", [luna])])
+        original_id = cards[0]["id"]
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "state.json"
+            save_state(path, self.state)
+            self.state = load_state(path)
+        cards, _ = self.run_at(
+            [source("aa", [duplicate]), source("cats", [luna])])
+        self.assertEqual([card["id"] for card in cards], [original_id])
+        cards, _ = self.run_at([source("aa", [duplicate]), source("cats", [])])
+        self.assertEqual([card["id"] for card in cards], [original_id])
+
+    def test_public_ids_stay_unique_when_a_group_splits(self):
+        duplicate_url = "https://other.example/luna"
+        luna = Listing("Luna", self.luna.url, [IMAGE])
+        duplicate = Listing("Luna", duplicate_url, [IMAGE])
+        cards, _ = self.run_at(
+            [source("cats", [luna]), source("other", [duplicate])])
+        original_id = cards[0]["id"]
+        now_distinct = Listing("Luna", duplicate_url)
+        cards, _ = self.run_at(
+            [source("cats", [luna]), source("other", [now_distinct])])
+        split_ids = {card["id"] for card in cards}
+        self.assertEqual(len(split_ids), 2)
+        self.assertIn(original_id, split_ids)
+        cards, _ = self.run_at(
+            [source("other", [now_distinct]), source("cats", [luna])])
+        self.assertEqual({card["id"] for card in cards}, split_ids)
 
     def test_sos_bonded_pair_has_both_links(self):
         facts = {"Ort": "Graz"}
@@ -313,6 +346,54 @@ class CatalogTests(unittest.TestCase):
             self.assertTrue((out / "filter.js").exists())
             self.assertTrue((out / "site.css").exists())
             self.assertFalse((out / "state.json").exists())
+
+    def test_render_public_feeds_match_html_and_keep_archive_separate(self):
+        luna = Listing("Luna & Leo", self.luna.url, [IMAGE],
+                       sex="w/m", facts={"Ort": "Graz"}, published_on="2026-05-25")
+        momo = Listing("Momo", "https://other.example/momo", [IMAGE])
+        gone = Listing("Kitty", "https://cats.example/kitty")
+        unknown = Listing("Felix", "https://cats.example/felix")
+        self.run_at([source("cats", [luna, gone]), source("other", [momo])])
+        now = START + timedelta(days=1)
+        with self.assertLogs("catwatch.catalog", level="ERROR"):
+            cards, statuses = self.run_at([
+                source("cats", [luna, unknown]), source(
+                    "other", SourceError("Offline")),
+            ], now)
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp)
+            render(out, cards, self.state["archive"],
+                   statuses, now, photos=False)
+            page = BeautifulSoup(
+                (out / "index.html").read_text(), "html.parser")
+            feed = json.loads((out / "listings.json").read_text())
+            archive = json.loads((out / feed["archive_url"]).read_text())
+
+        self.assertEqual(feed["schema_version"], 1)
+        self.assertEqual(feed["refreshed_at"], now.isoformat())
+        self.assertIsNotNone(page.select_one('a[href="listings.json"]'))
+        self.assertEqual([row["name"] for row in feed["listings"]],
+                         [html.h3.get_text() for html in page.select("article[data-source]")])
+        by_name = {row["name"]: row for row in feed["listings"]}
+        first = by_name[luna.name]
+        self.assertEqual(first["location"], "Graz")
+        self.assertEqual(first["sex_categories"], ["kater", "kaetzin"])
+        self.assertEqual(first["first_seen_at"], START.isoformat())
+        self.assertTrue(first["recent"])
+        self.assertEqual(
+            (first["date_kind"], first["display_date"]), ("published", "2026-05-25"))
+        self.assertEqual(first["original_listings"][0]["url"], luna.url)
+        self.assertIsNone(by_name[unknown.name]["location"])
+        self.assertTrue(by_name[momo.name]["stale"])
+        self.assertFalse(by_name[momo.name]["recent"])
+        self.assertTrue(by_name[momo.name]["original_listings"][0]["stale"])
+        self.assertEqual(feed["sources"][1]["status"], "stale")
+        self.assertEqual(feed["sources"][1]["snapshot_at"], START.isoformat())
+        self.assertNotIn("photo_url", first)
+        self.assertNotIn("aliases", first)
+        self.assertNotIn("archive", feed)
+        self.assertEqual([row["name"] for row in archive["archive"]], [gone.name])
+        self.assertEqual(archive["archive"][0]["disappeared_at"], now.isoformat())
 
     def test_archive_rendered_below_listings_with_caveat_and_date(self):
         gone = Listing("<script>Luna</script>", self.luna.url, [IMAGE])

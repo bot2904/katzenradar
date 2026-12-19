@@ -29,6 +29,14 @@ The workflow in [`.github/workflows/pages.yml`](.github/workflows/pages.yml) run
 
 The workflow creates a separate `cat-monitor-state` branch for first-seen history and source snapshots. Keep the branch when updating the project; deleting it resets history. The `github-pages` deployment uploads only `dist/`. In a public repository the state branch is also public; it contains listing excerpts and metadata, not credentials. Before publishing, confirm you may display the sources' content and images. To skip embedding photos, set the Actions repository variable `PAGES_NO_PHOTOS` to `true`. Photos are linked from the original hosts, not downloaded or rehosted.
 
+## Machine-readable catalog
+
+Each build publishes [listings.json](https://bot2904.github.io/katzenradar/listings.json) and a separate [archive.json](https://bot2904.github.io/katzenradar/archive.json). Both are UTF-8 snapshots with `schema_version` and `refreshed_at` (ISO 8601). They are also available beside `index.html` in a local preview. The feeds contain public card data only, not the saved state. `--no-photos` also omits photo URLs from the feeds.
+
+- `listings` contains the same cards as the page, including stale cards. Use `id` rather than `name` to identify a card across refreshes; a merge or split can change card IDs. `sex_categories` contains `kater`, `kaetzin`, both for mixed listings, or neither when unknown. `location` is the published location if available, otherwise `null`. `original_listings` contains source keys, URLs and individual stale flags; `sources` describes those keys, including status and the time of each retained snapshot (`snapshot_at`, if any).
+- `first_seen_at` is tracked separately from `display_date`, whose `date_kind` is `published`, `intake`, or `first_seen`. `recent` uses the last seven days of first sightings, excluding stale cards.
+- `archive` contains listings no longer found at the monitored sources. `disappeared_at` records the first refresh that found them missing; it does not confirm adoption. Archive links go to the last known source overviews.
+
 ## Sources and failures
 
 Six sources are fetched: the two Katzenhilfe Graz pages, Arche Noah Graz, Landestierschutzverein (cats only), Tiereck Wolfsberg, and SOS Katze. **Willhaben is linked but not fetched** because its [robots.txt](https://www.willhaben.at/robots.txt) prohibits automated access without permission. Some shelter sources include listings outside Styria; check the location provided in the original listing.

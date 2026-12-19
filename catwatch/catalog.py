@@ -5,6 +5,7 @@ import logging
 import re
 from dataclasses import asdict, dataclass
 from datetime import date, datetime, timedelta
+from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
@@ -14,6 +15,11 @@ from .sources import Listing, PageReader, Source
 
 LOG = logging.getLogger(__name__)
 VIENNA = ZoneInfo("Europe/Vienna")
+DATE_LABELS = {
+    "published": "Seite veröffentlicht am",
+    "intake": "Aufgenommen am",
+    "first_seen": "Erstmals gesehen am",
+}
 
 SEX_PATTERNS = {
     "kater": re.compile(r"\b(?:kater|m(?:ä|ae|a)nnlich(?:e[mnrs]?)?|m|male)\b|♂"),
@@ -27,14 +33,16 @@ class AllSourcesFailed(RuntimeError):
 
 def load_state(path: Path) -> dict:
     if not path.exists():
-        return {"version": 1, "history": {}, "snapshots": {}, "archive": []}
+        return {"version": 1, "history": {}, "snapshots": {}, "archive": [], "card_ids": {}}
     state = json.loads(path.read_text(encoding="utf-8"))
     if state.get("version") != 1 or not all(isinstance(state.get(key), dict)
                                             for key in ("history", "snapshots")):
         raise ValueError(f"Unsupported or invalid state in {path}")
-    # Older state files have snapshots but no removal history yet.
+    # Older state files predate the archive or public card IDs.
     if not isinstance(state.setdefault("archive", []), list):
         raise ValueError(f"Invalid archive in {path}")
+    if not isinstance(state.setdefault("card_ids", {}), dict):
+        raise ValueError(f"Invalid card IDs in {path}")
     return state
 
 
@@ -75,7 +83,8 @@ def refresh(sources: tuple[Source, ...], state: dict, now: datetime) -> tuple[di
     if not successes:
         raise AllSourcesFailed(
             "No source refreshed successfully; not replacing the site or state")
-    return {**state, "history": state["history"].copy(), "snapshots": snapshots}, statuses
+    return {**state, "history": state["history"].copy(), "snapshots": snapshots,
+            "card_ids": state.get("card_ids", {}).copy()}, statuses
 
 
 def url_key(url: str) -> str:
@@ -104,6 +113,16 @@ def identity(source: str, listing: Listing) -> set[str]:
     return keys
 
 
+def preferred_identity(keys: set[str]) -> str:
+    # Prefer native IDs and original URLs to photo or group-name aliases.
+    return min(keys, key=lambda key: (not key.startswith("id:"),
+                                      not key.startswith("url:"), key))
+
+
+def public_id(identity_key: str) -> str:
+    return "katze-" + sha256(identity_key.encode("utf-8")).hexdigest()[:20]
+
+
 @dataclass
 class Member:
     source: Source
@@ -129,14 +148,14 @@ def health_badges(listings: list[Listing]) -> list[tuple[str, str]]:
 def card_date(listings: list[Listing], facts: dict[str, str], first_seen: str) -> tuple[str, str]:
     for listing in listings:
         if listing.published_on:
-            return listing.published_on, "Seite veröffentlicht am"
+            return listing.published_on, "published"
     # The PetFinder API exposes the intake date, not the start of adoption availability.
     try:
         admitted = date.fromisoformat(facts.get("Aufnahmedatum", ""))
     except ValueError:
-        return first_seen, "Erstmals gesehen am"
+        return first_seen, "first_seen"
     del facts["Aufnahmedatum"]  # Avoid repeating the date in the details.
-    return admitted.isoformat(), "Aufgenommen am"
+    return admitted.isoformat(), "intake"
 
 
 def local_date(iso: str) -> date:
@@ -170,15 +189,34 @@ def cards_for(state: dict, statuses: list[dict], now: datetime, *, track_sightin
     history = state["history"]
     cutoff = (now - timedelta(days=7)).isoformat()
     cards = []
-    for indices in groups.values():
+    card_ids = state.setdefault(
+        "card_ids", {}) if track_sightings else state.get("card_ids", {})
+    reserved_ids = set(card_ids.values())
+    assigned_ids = set()
+    grouped = [(set().union(*(keys[i] for i in indices)), indices)
+               for indices in groups.values()]
+    # If a once-merged group splits, the same saved ID can only go to one card.
+    for known, indices in sorted(grouped, key=lambda item: preferred_identity(item[0] or {""})):
         group = sorted((members[i] for i in indices), key=lambda x: x.stale)
         fresh = [member for member in group if not member.stale]
         primary = group[0].listing
-        known = set().union(*(keys[i] for i in indices))
+        previous_ids = {card_ids[key] for key in known if key in card_ids}
+        card_id = min(previous_ids - assigned_ids, default="")
+        if not card_id:
+            seed = preferred_identity(
+                known or {f"{group[0].source.key}:{primary.url}:{primary.name}"})
+            base_id = public_id(seed)
+            card_id = base_id
+            suffix = 2
+            while card_id in reserved_ids or card_id in assigned_ids:
+                card_id = f"{base_id}-{suffix}"
+                suffix += 1
+        assigned_ids.add(card_id)
         first_seen = min(
             (history[key] for key in known if key in history), default=now.isoformat())
         if track_sightings:
             history.update(dict.fromkeys(known, first_seen))
+            card_ids.update(dict.fromkeys(known, card_id))
         # Don't fill current fields or reuse photos from stale duplicates.
         visible = fresh or group
         listings = [member.listing for member in visible]
@@ -187,14 +225,15 @@ def cards_for(state: dict, statuses: list[dict], now: datetime, *, track_sightin
         facts = {}
         for row in reversed(listings):
             facts.update(row.facts)
-        display_date, date_label = card_date(listings, facts, first_seen)
+        display_date, date_kind = card_date(listings, facts, first_seen)
         links = {}
         for member in group:
             links.setdefault(
                 (member.source.key, url_key(member.listing.url)), member)
-        cards.append({"name": primary.name, "links": list(links.values()),
+        cards.append({"id": card_id, "name": primary.name, "links": list(links.values()),
                       "first_seen": first_seen, "recent": bool(fresh and first_seen >= cutoff),
-                      "display_date": display_date, "date_label": date_label,
+                      "display_date": display_date, "date_kind": date_kind,
+                      "date_label": DATE_LABELS[date_kind],
                       "stale": not fresh, "facts": facts, "aliases": known, **combined,
                       "sex_categories": sex_categories(listings),
                       "health_badges": health_badges(listings),
