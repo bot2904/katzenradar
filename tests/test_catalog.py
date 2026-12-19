@@ -6,7 +6,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from catwatch.__main__ import render
-from catwatch.catalog import AllSourcesFailed, cards_for, load_state, refresh, save_state
+from catwatch.catalog import AllSourcesFailed, archive_for, cards_for, load_state, refresh, save_state
 from catwatch.sources import Listing, Source, SourceError
 
 START = datetime(2026, 6, 1, 7, tzinfo=UTC)
@@ -27,8 +27,11 @@ class CatalogTests(unittest.TestCase):
         self.luna = Listing("Luna", "https://cats.example/luna")
 
     def run_at(self, sources, now=START):
-        self.state, statuses = refresh(tuple(sources), self.state, now)
-        return cards_for(self.state, statuses, now), statuses
+        previous = self.state
+        self.state, statuses = refresh(tuple(sources), previous, now)
+        cards = cards_for(self.state, statuses, now)
+        self.state["archive"] = archive_for(previous, cards, statuses, now)
+        return cards, statuses
 
     def test_persistence_when_a_cat_disappears_and_returns(self):
         cards, _ = self.run_at([source("cats", [self.luna])])
@@ -39,10 +42,59 @@ class CatalogTests(unittest.TestCase):
             self.state = load_state(path)
         self.assertEqual(self.run_at(
             [source("cats", [])], START + timedelta(days=1))[0], [])
+        self.assertEqual(len(self.state["archive"]), 1)
         cards, _ = self.run_at(
             [source("cats", [self.luna])], START + timedelta(days=9))
         self.assertEqual(cards[0]["first_seen"], START.isoformat())
+        self.assertEqual(self.state["archive"], [])
         self.assertFalse(cards[0]["recent"])
+
+        again = START + timedelta(days=10)
+        self.run_at([source("cats", [])], again)
+        entry, = self.state["archive"]
+        self.assertEqual(entry["disappeared_at"], again.isoformat())
+
+    def test_archive_survives_reload_and_sorts_by_first_missing_refresh(self):
+        momo = Listing("Momo", "https://cats.example/momo")
+        self.run_at([source("cats", [self.luna, momo])])
+        first = START + timedelta(days=1)
+        self.run_at([source("cats", [momo])], first)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "state.json"
+            save_state(path, self.state)
+            self.state = load_state(path)
+        second = START + timedelta(days=2)
+        self.run_at([source("cats", [])], second)
+        self.run_at([source("cats", [])], START + timedelta(days=3))
+        self.assertEqual([(cat["name"], cat["disappeared_at"]) for cat in self.state["archive"]],
+                         [("Momo", second.isoformat()), ("Luna", first.isoformat())])
+
+    def test_archive_starts_from_legacy_snapshot_without_removal_history(self):
+        self.run_at([source("cats", [self.luna])])
+        del self.state["archive"]
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "state.json"
+            save_state(path, self.state)
+            self.state = load_state(path)
+        self.assertEqual(self.state["archive"], [])
+        self.run_at([source("cats", [])], START + timedelta(days=1))
+        self.assertEqual([entry["name"]
+                         for entry in self.state["archive"]], ["Luna"])
+
+    def test_cross_posted_listing_is_not_archived_until_all_sources_drop_it(self):
+        luna = Listing("Luna", self.luna.url, [IMAGE])
+        duplicate = Listing("Luna", "https://other.example/luna", [IMAGE])
+        self.run_at([source("cats", [luna]), source("other", [duplicate])])
+        self.run_at([source("cats", []), source(
+            "other", [duplicate])], START + timedelta(days=1))
+        self.assertEqual(self.state["archive"], [])
+        self.run_at([source("cats", []), source("other", [])],
+                    START + timedelta(days=2))
+        self.assertEqual([entry["name"]
+                         for entry in self.state["archive"]], ["Luna"])
+        self.run_at([source("cats", [luna]), source("other", [])],
+                    START + timedelta(days=3))
+        self.assertEqual(self.state["archive"], [])
 
     def test_failed_source_is_stale_and_total_failure_raises(self):
         failure = source("cats", SourceError("Changed HTML"))
@@ -54,6 +106,7 @@ class CatalogTests(unittest.TestCase):
             self.assertFalse(cards[0]["recent"])
             self.assertEqual(statuses[0]["last_ok"], START.isoformat())
             self.assertEqual(statuses[0]["status"], "stale")
+            self.assertEqual(self.state["archive"], [])
             with self.assertRaises(AllSourcesFailed):
                 self.run_at([failure])
 
@@ -98,7 +151,7 @@ class CatalogTests(unittest.TestCase):
         cards, statuses = self.run_at([source("cats", [cat])])
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp)
-            render(out, cards, statuses, START, photos=False)
+            render(out, cards, self.state["archive"], statuses, START, photos=False)
             page = BeautifulSoup(
                 (out / "index.html").read_text(), "html.parser")
             self.assertEqual(page.select_one(
@@ -107,3 +160,22 @@ class CatalogTests(unittest.TestCase):
             self.assertTrue((out / "filter.js").exists())
             self.assertTrue((out / "site.css").exists())
             self.assertFalse((out / "state.json").exists())
+
+    def test_archive_rendered_below_listings_with_caveat_and_date(self):
+        gone = Listing("<script>Luna</script>", self.luna.url, [IMAGE])
+        momo = Listing("Momo", "https://cats.example/momo")
+        self.run_at([source("cats", [gone, momo])])
+        day = START + timedelta(days=1)
+        cards, statuses = self.run_at([source("cats", [momo])], day)
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp)
+            render(out, cards, self.state["archive"],
+                   statuses, day, photos=False)
+            page = BeautifulSoup(
+                (out / "index.html").read_text(), "html.parser")
+        self.assertEqual([card.h3.get_text() for card in page.select("article.card")], ["Momo", gone.name])
+        archive = page.select_one("#archiv")
+        self.assertIn("Vermutlich vermittelt", archive.get_text())
+        self.assertIn("reserviert", archive.get_text())
+        self.assertEqual(archive.select_one("time")["datetime"], day.isoformat())
+        self.assertFalse(archive.select("article img, article script, article[data-source]"))

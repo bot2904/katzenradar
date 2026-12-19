@@ -18,6 +18,7 @@
       <ul class="stats">
         <li><strong>{{ current }}</strong> aktuelle Inserate</li>
         <li><strong>{{ recent }}</strong> in den letzten 7 Tagen entdeckt</li>
+        {% if archive %}<li><a href="#archiv">Archiv ({{ archive | length }})</a></li>{% endif %}
         <li><a href="#quellen">Quellen &amp; Stand</a></li>
       </ul>
     </div>
@@ -86,6 +87,35 @@
       <p id="nothing" class="notice" hidden>Keine Inserate passen zu dieser Auswahl.</p>
       {% else %}
       <p class="notice">Keine Inserate bei den erfolgreich geprüften Quellen gefunden.</p>
+      {% endif %}
+    </section>
+    <section class="archive" id="archiv" aria-labelledby="archive-title">
+      <h2 id="archive-title">Nicht mehr gelistet</h2>
+      <p>Wir haben diese Inserate beim angegebenen Abruf nicht mehr gefunden. Die Katzen könnten vermittelt oder reserviert sein, oder das Inserat wurde zurückgezogen.</p>
+      {% if archive %}
+      <div class="grid">
+        {% for cat in archive %}
+        <article class="card archived">
+          {% if photos and cat.image %}
+          <img class="photo" src="{{ cat.image }}" loading="lazy" decoding="async" alt="Foto aus dem früheren Inserat: {{ cat.name }}" width="480" height="320">
+          {% endif %}
+          <div class="card-body">
+            <div class="card-heading">
+              <h3>{{ cat.name }}</h3>
+              <span class="badge">Vermutlich vermittelt</span>
+            </div>
+            <p class="date">Nicht mehr gelistet seit <time datetime="{{ cat.disappeared_at }}">{{ cat.disappeared_at | austria(true) }}</time></p>
+            <ul class="links">
+              {% for name, url in cat.sources.items() %}
+              <li>Zuletzt bei <a href="{{ url }}">{{ name }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="date">Noch keine verschwundenen Inserate erfasst.</p>
       {% endif %}
     </section>
     <section class="sources" id="quellen" aria-labelledby="sources-title">

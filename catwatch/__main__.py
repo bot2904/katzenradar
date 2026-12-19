@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
-from .catalog import AllSourcesFailed, cards_for, load_state, refresh, save_state
+from .catalog import AllSourcesFailed, archive_for, cards_for, load_state, refresh, save_state
 from .sources import SOURCES
 
 WEB = Path(__file__).resolve().parents[1] / "web"
@@ -19,12 +19,12 @@ def austria(iso: str, date_only: bool = False) -> str:
     return local.strftime("%d.%m.%Y" if date_only else "%d.%m.%Y, %H:%M %Z")
 
 
-def render(output: Path, cards: list[dict], statuses: list[dict], now: datetime, photos: bool) -> None:
+def render(output: Path, cards: list[dict], archive: list[dict], statuses: list[dict], now: datetime, photos: bool) -> None:
     env = Environment(loader=FileSystemLoader(WEB), autoescape=select_autoescape(),
                       undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
     env.filters["austria"] = austria
     page = env.get_template("index.html").render(
-        cards=cards, statuses=statuses, now=now.isoformat(), photos=photos,
+        cards=cards, archive=archive, statuses=statuses, now=now.isoformat(), photos=photos,
         current=sum(not card["stale"] for card in cards),
         recent=sum(card["recent"] for card in cards),
         attention=sum(status["status"] in {
@@ -47,14 +47,18 @@ def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     now = datetime.now(UTC).replace(microsecond=0)
     try:
-        state, statuses = refresh(SOURCES, load_state(args.state), now)
+        previous = load_state(args.state)
+        state, statuses = refresh(SOURCES, previous, now)
     except AllSourcesFailed as exc:
         logging.error("%s", exc)
         return 1
     cards = cards_for(state, statuses, now)
-    render(args.output, cards, statuses, now, photos=not args.no_photos)
+    state["archive"] = archive_for(previous, cards, statuses, now)
+    render(args.output, cards, state["archive"],
+           statuses, now, photos=not args.no_photos)
     save_state(args.state, state)
-    logging.info("Built %d cards in %s", len(cards), args.output)
+    logging.info("Built %d current and %d archived listings in %s",
+                 len(cards), len(state["archive"]), args.output)
     return 0
 
 

@@ -3,7 +3,7 @@ if (filters) {
   const search = document.querySelector('#search');
   const source = document.querySelector('#source');
   const recent = document.querySelector('#recent');
-  const cards = Array.from(document.querySelectorAll('article.card'), element => ({
+  const cards = Array.from(document.querySelectorAll('article.card[data-source]'), element => ({
     element,
     text: element.textContent.toLocaleLowerCase('de-AT').replace(/\s+/g, ' '),
     sources: element.dataset.source.split(' '),
@@ -29,4 +29,3 @@ if (filters) {
   filters.hidden = false;
   filter();
 }
-EOF

@@ -1,4 +1,4 @@
-"""Preserve first sightings and the last usable snapshot of each source."""
+"""Preserve first sightings, source snapshots, and listings that disappeared."""
 
 import json
 import logging
@@ -19,11 +19,14 @@ class AllSourcesFailed(RuntimeError):
 
 def load_state(path: Path) -> dict:
     if not path.exists():
-        return {"version": 1, "history": {}, "snapshots": {}}
+        return {"version": 1, "history": {}, "snapshots": {}, "archive": []}
     state = json.loads(path.read_text(encoding="utf-8"))
     if state.get("version") != 1 or not all(isinstance(state.get(key), dict)
                                             for key in ("history", "snapshots")):
         raise ValueError(f"Unsupported or invalid state in {path}")
+    # Older state files have snapshots but no removal history yet.
+    if not isinstance(state.setdefault("archive", []), list):
+        raise ValueError(f"Invalid archive in {path}")
     return state
 
 
@@ -100,7 +103,7 @@ class Member:
     stale: bool
 
 
-def cards_for(state: dict, statuses: list[dict], now: datetime) -> list[dict]:
+def cards_for(state: dict, statuses: list[dict], now: datetime, *, track_sightings: bool = True) -> list[dict]:
     members = [Member(entry["source"], Listing(**row), entry["status"] == "stale")
                for entry in statuses
                for row in state["snapshots"].get(entry["source"].key, {}).get("listings", [])]
@@ -132,7 +135,8 @@ def cards_for(state: dict, statuses: list[dict], now: datetime) -> list[dict]:
         known = set().union(*(keys[i] for i in indices))
         first_seen = min(
             (history[key] for key in known if key in history), default=now.isoformat())
-        history.update(dict.fromkeys(known, first_seen))
+        if track_sightings:
+            history.update(dict.fromkeys(known, first_seen))
         # Don't fill current fields or reuse photos from stale duplicates.
         visible = fresh or group
         listings = [member.listing for member in visible]
@@ -147,9 +151,29 @@ def cards_for(state: dict, statuses: list[dict], now: datetime) -> list[dict]:
                 (member.source.key, url_key(member.listing.url)), member)
         cards.append({"name": primary.name, "links": list(links.values()),
                       "first_seen": first_seen, "recent": bool(fresh and first_seen >= cutoff),
-                      "stale": not fresh, "facts": facts, **combined,
+                      "stale": not fresh, "facts": facts, "aliases": known, **combined,
                       "images": list(dict.fromkeys(image for row in listings for image in row.images))})
     cards.sort(key=lambda card: card["name"].casefold())
     cards.sort(key=lambda card: card["first_seen"], reverse=True)
     cards.sort(key=lambda card: card["stale"])
     return cards
+
+
+def archive_for(previous: dict, current: list[dict], statuses: list[dict], now: datetime) -> list[dict]:
+    # Current cards include stale snapshots. As long as any of a cat's known
+    # listings still exists (even on a failed source), don't archive the cat.
+    visible = set().union(*(card["aliases"] for card in current))
+    archive = [entry for entry in previous.get("archive", [])
+               if visible.isdisjoint(entry["aliases"])]
+    for card in cards_for(previous, statuses, now, track_sightings=False):
+        if not visible.isdisjoint(card["aliases"]):
+            continue
+        sources = {
+            member.source.name: member.source.url for member in card["links"]}
+        archive.append({"name": card["name"], "aliases": sorted(card["aliases"]),
+                        "image": next(iter(card["images"]), ""), "sources": sources,
+                        "disappeared_at": now.isoformat()})
+    archive.sort(key=lambda entry: (
+        entry["name"].casefold(), entry["aliases"]))
+    archive.sort(key=lambda entry: entry["disappeared_at"], reverse=True)
+    return archive
