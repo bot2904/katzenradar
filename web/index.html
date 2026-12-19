@@ -70,7 +70,7 @@
               <li>{{ value }}</li>
               {% endfor %}
               {% for label, kind in cat.health_badges %}
-              <li class="badge health-badge{% if kind == 'test' %} health-test{% endif %}">{{ label }}</li>
+              <li class="health-badge{% if kind == 'test' %} health-test{% endif %}">{{ label }}</li>
               {% endfor %}
             </ul>
             {% endif %}
