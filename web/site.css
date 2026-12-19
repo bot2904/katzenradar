@@ -40,8 +40,6 @@ h3 { font: 700 1.35rem Georgia, serif; margin: 0; }
 .badge, .traits li { color: var(--ink); background: var(--tint); font-size: .75rem; padding: .15rem .5rem; border-radius: 1rem; }
 .badge { font-weight: 650; }
 .stale { background: var(--warning); }
-.health-badge { background: #f3e7ed; color: #582a42; }
-.health-test { background: #e6edf7; color: #273f64; }
 .health-note { color: var(--muted); font-size: .82rem; max-width: 72ch; }
 .traits { margin: .65rem 0 0; }
 .description, .facts, summary { font-size: .88rem; }
