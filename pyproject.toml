@@ -1,0 +1,5 @@
+[project]
+name = "katzenradar"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["beautifulsoup4>=4.13,<5", "jinja2>=3.1,<4"]

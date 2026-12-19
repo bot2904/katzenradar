@@ -1,0 +1,130 @@
+import json
+import unittest
+
+from bs4 import BeautifulSoup
+
+from catwatch.sources import SOURCES, SourceError, arche, graz, land, sos, tiereck, web_url
+
+
+class FixtureReader:
+    def __init__(self, pages=None, responses=None):
+        self.pages = pages or {}
+        self.responses = responses or {}
+
+    def read(self, url, data):
+        return json.dumps(self.responses[data["page"]]).encode()
+
+    def html(self, url):
+        return BeautifulSoup(self.pages[url], "html.parser")
+
+    def detail(self, url, selector):
+        return self.html(url).select_one(selector) if url in self.pages else None
+
+
+class SourceTests(unittest.TestCase):
+    def test_graz_with_joint_listing_and_legacy_http(self):
+        url = SOURCES[0].url
+        cat = "https://katzenhilfe-graz.at/momo-und-lili/"
+        reader = FixtureReader({url: """
+            <div class="wp-block-post-content">
+              <figure class="wp-block-image"><a href="http://katzenhilfe-graz.at/momo-und-lili/">
+                <img src="http://katzenhilfe-graz.at/momo.jpg"></a><figcaption>Momo &amp; Lili</figcaption>
+              </figure>
+            </div>""", cat: """
+            <div class="wp-block-post-content">
+              <p>Wir suchen gemeinsam ein Zuhause.</p>
+              <p>Alter: 4 Monate<br>Geschlecht: weiblich<br>Art/Rasse: EKH<br>Kontakt: mail@example.com</p>
+            </div>"""})
+        entry, = graz(reader, url)
+        self.assertEqual(entry.name, "Momo & Lili")
+        self.assertEqual(entry.url, cat)
+        self.assertEqual(
+            entry.images, ["https://katzenhilfe-graz.at/momo.jpg"])
+        self.assertEqual((entry.age, entry.sex, entry.breed),
+                         ("4 Monate", "weiblich", "EKH"))
+        self.assertNotIn("mail@example.com", str(entry))
+
+    def test_external_empty_inline_and_unrecognized(self):
+        url = SOURCES[1].url
+        empty = "<div class='wp-block-post-content'>Aktuell gibt es keine externen Vermittlungsgesuche.</div>"
+        self.assertEqual(graz(FixtureReader({url: empty}), url), [])
+        inline = "<div class='wp-block-post-content'><h2>Luna</h2><p>Alter: 2 Jahre</p></div>"
+        entry, = graz(FixtureReader({url: inline}), url)
+        self.assertEqual(
+            (entry.name, entry.age, entry.shared_url), ("Luna", "2 Jahre", True))
+        with self.assertRaises(SourceError):
+            graz(FixtureReader(
+                {url: "<div class='wp-block-post-content'>Umbau</div>"}), url)
+
+    def test_arche_uses_all_pages_and_skips_reserved(self):
+        url = SOURCES[2].url
+        pet = {"Id": 42, "TierartId": "2", "Name": "Susi", "BeschreibungNurText": "sch&ouml;n",
+               "Bilder": ["/images/animals/42/Pet 1.jpg"], "Rasse": "EKH"}
+        reserved = {**pet, "Id": 5, "Reserviert": "1"}
+        reader = FixtureReader(responses={1: {"petsPage": [reserved], "pageCount": 2},
+                                          2: {"petsPage": [pet], "pageCount": 2}})
+        entry, = arche(reader, url)
+        self.assertIn("kwm_pf_id=42", entry.url)
+        self.assertEqual(entry.description, "schön")
+        self.assertTrue(entry.images[0].endswith(
+            "/Tier-Management/images/animals/42/Pet%201.jpg"))
+        self.assertEqual(
+            arche(FixtureReader(responses={1: {"petsPage": [], "pageCount": 0}}), url), [])
+
+    def test_land_uses_only_adoptable_cats(self):
+        url = SOURCES[3].url
+        cat = "https://www.landestierschutzverein.at/wp/portfolios/leo/"
+        reader = FixtureReader({url: """
+            <ul id="list" class="isotope-container">
+              <li class="isotope-item cat-18 cat-27"><a class="link_to_post" href="/wp/portfolios/leo/"></a><h4>Leo</h4></li>
+              <li class="isotope-item cat-17 cat-27"><h4>Hund</h4></li>
+              <li class="isotope-item cat-19 cat-27"><h4>Kleintier</h4></li>
+              <li class="isotope-item cat-18"><h4>Vermittelt</h4></li>
+            </ul>""", cat: """
+            <div class="portfolio_category-katzen"><div class="pet-content">Hallo!</div>
+              <div class="animal-facts"><ul><li>Rasse: EKH</li><li>Alter/Geschlecht:
+                2 <i class="fa-mars"></i></li></ul></div></div>"""})
+        entry, = land(reader, url)
+        self.assertEqual((entry.name, entry.breed, entry.age,
+                         entry.sex), ("Leo", "EKH", "2", "männlich"))
+
+    def test_tiereck_skips_unavailable_cards(self):
+        url = SOURCES[4].url
+        reader = FixtureReader({url: """
+            <div id="Katzen">
+              <a class="cards_link_wrapper" href="/katzen/a"><h4>Luna</h4><div class="card-footer">4 M
+                <i class="fa-venus"></i></div></a>
+              <a class="cards_link_wrapper" href="/katzen/b"><h4>Lucy</h4><div class="card-footer">Reserviert 4 J</div></a>
+              <a class="cards_link_wrapper" href="/katzen/c"><h4>Hope</h4><div class="card-footer">In Behandlung 4 J</div></a>
+            </div>"""})
+        entry, = tiereck(reader, url)
+        self.assertEqual((entry.name, entry.age, entry.sex),
+                         ("Luna", "4 Mon.", "weiblich"))
+
+    def test_sos_next_page_and_structured_fields(self):
+        url = SOURCES[5].url
+        cat = "https://soskatze.at/node/2"
+        reader = FixtureReader({url: """
+            <div id="block-katze-content">
+              <div class="notfellchen-cell"><span class="catname"><a href="/node/1">RESERVIERT/Lilly</a></span></div>
+              <a href="?page=1" rel="next">Weiter</a>
+            </div>""", url + "?page=1": """
+            <div id="block-katze-content">
+              <div class="notfellchen-cell"><span class="catname"><a href="/node/2">Lili</a> (w,1)</span></div>
+            </div>""", cat: """
+            <article class="node--type-notfellchen">
+              <div class="field"><div class="field__label">Alter</div><div class="field__item">1 Jahr</div></div>
+              <div class="field"><div class="field__label">Ort</div><div class="field__item">Graz</div></div>
+            </article>"""})
+        entry, = sos(reader, url)
+        self.assertEqual(
+            (entry.name, entry.age, entry.facts["Ort"]), ("Lili", "1 Jahr", "Graz"))
+
+    def test_urls_dont_allow_javascript_or_external_fetches(self):
+        base = "https://example.com/"
+        for value in ("javascript:alert(1)", "data:text/html,test", "//elsewhere.example/test", "http://other.example/x"):
+            with self.subTest(value=value):
+                self.assertEqual(web_url(base, value, same_host=True), "")
+        self.assertEqual(web_url(
+            base, "https://photos.example/cat.jpg"), "https://photos.example/cat.jpg")
+        self.assertIsNone(SOURCES[-1].fetch)
