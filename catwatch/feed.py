@@ -57,7 +57,7 @@ def write_feeds(output: Path, cards: list[dict], archive: list[dict],
                 "availability": "The catalog does not verify availability. Check the original listing or shelter.",
                 "recent": "First seen by Katzenradar within the window and not stale; not necessarily newly posted.",
                 "stale": "Retained from an older source snapshot after a failed refresh.",
-                "location": "Explicitly listed location, or null if unknown. Do not infer it from the shelter address.",
+                "location": "Listed location if available; otherwise Graz for Katzenhilfe Graz, Arche Noah and Landestierschutzverein, or null for other sources.",
             },
         }),
         ("archive.json", {

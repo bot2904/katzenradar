@@ -230,6 +230,12 @@ def cards_for(state: dict, statuses: list[dict], now: datetime, *, track_sightin
         facts = {}
         for row in reversed(listings):
             facts.update(row.facts)
+        # A source default must not override an explicit location on a cross-post.
+        if not facts.get("Ort"):
+            default_location = next((member.source.default_location for member in visible
+                                     if member.source.default_location), "")
+            if default_location:
+                facts["Ort"] = default_location
         display_date, date_kind = card_date(listings, facts, first_seen)
         links = {}
         for member in group:

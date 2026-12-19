@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from dataclasses import asdict
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -8,7 +9,7 @@ from bs4 import BeautifulSoup
 
 from catwatch.__main__ import render
 from catwatch.catalog import AllSourcesFailed, archive_for, cards_for, load_state, refresh, save_state
-from catwatch.sources import Listing, Source, SourceError
+from catwatch.sources import SOURCES, Listing, Source, SourceError
 
 START = datetime(2026, 6, 1, 7, tzinfo=UTC)
 IMAGE = "https://photos.example/luna.jpg"
@@ -163,6 +164,44 @@ class CatalogTests(unittest.TestCase):
         cards, _ = self.run_at(
             [source("other", [now_distinct]), source("cats", [luna])])
         self.assertEqual({card["id"] for card in cards}, split_ids)
+
+    def test_location_defaults_apply_to_saved_snapshots_without_overriding_cross_posts(self):
+        expected = {"graz": "Graz", "graz-extern": "Graz", "arche": "Graz",
+                    "land": "Graz", "tiereck": None, "sos": None}
+        snapshots = self.state["snapshots"]
+        statuses = []
+        for configured in SOURCES:
+            if configured.key not in expected:
+                continue
+            key = configured.key
+            status = "stale" if key == "land" else "ok"
+            statuses.append({"source": configured, "status": status,
+                             "last_ok": START.isoformat()})
+            snapshots[key] = {"listings": [
+                asdict(Listing(key, f"https://cats.example/{key}"))]}
+        # A location on another active listing wins over the source default.
+        cross_post = Listing("Momo", "https://cats.example/momo")
+        snapshots["graz"]["listings"].append(asdict(cross_post))
+        snapshots["sos"]["listings"].append(
+            asdict(Listing("Momo", cross_post.url, facts={"Ort": "Gratkorn"})))
+        expected["Momo"] = "Gratkorn"
+        snapshots["arche"]["listings"].append(asdict(Listing(
+            "Lili", "https://cats.example/lili", facts={"Ort": "Voitsberg"})))
+        expected["Lili"] = "Voitsberg"
+
+        cards = cards_for(self.state, statuses, START)
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp)
+            render(out, cards, [], statuses, START, photos=False)
+            feed = json.loads((out / "listings.json").read_text())
+            page = BeautifulSoup(
+                (out / "index.html").read_text(), "html.parser")
+        self.assertEqual({row["name"]: row["location"]
+                         for row in feed["listings"]}, expected)
+        self.assertEqual({row.h3.get_text(): row["data-location"] or None
+                          for row in page.select("article[data-location]")}, expected)
+        self.assertEqual([option["value"] for option in page.select("#location option")],
+                         ["", "Gratkorn", "Graz", "Voitsberg"])
 
     def test_sos_bonded_pair_has_both_links(self):
         facts = {"Ort": "Graz"}

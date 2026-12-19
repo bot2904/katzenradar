@@ -19,6 +19,8 @@ from .health import description_signals
 
 LOG = logging.getLogger(__name__)
 
+LOCATION_LABELS = ("Derzeitiger Aufenthaltsort", "Aufenthaltsort", "Standort")
+
 
 @dataclass
 class Listing:
@@ -166,10 +168,10 @@ def apply_facts(listing: Listing, facts: dict[str, str]) -> None:
     listing.age = facts.pop("Alter", "") or listing.age
     listing.breed = facts.pop("Rasse", "") or facts.pop(
         "Art/Rasse", "") or listing.breed
-    location = facts.pop("Derzeitiger Aufenthaltsort",
-                         "") or facts.pop("Aufenthaltsort", "")
-    if location:
-        facts.setdefault("Ort", location)
+    for label in LOCATION_LABELS:
+        location = facts.pop(label, "")
+        if location and not facts.get("Ort"):
+            facts["Ort"] = location
     listing.facts.update({key: excerpt(value) for key, value in facts.items()
                           if value and not re.search(r"kontakt|telefon|e.?mail|adresse", key, re.I)})
 
@@ -307,8 +309,14 @@ def land(reader: PageReader, url: str) -> list[Listing]:
             listing.age = facts.pop("Alter/Geschlecht", "")
             listing.sex = icon_sex(detail)
             apply_facts(listing, facts)
-            if not listing.sex and body is not None:
-                listing.sex = land_body_sex(name, body)
+            if body is not None:
+                if not listing.sex:
+                    listing.sex = land_body_sex(name, body)
+                if not listing.facts.get("Ort"):
+                    body_facts = labels(body.select("p, li"))
+                    apply_facts(listing, {key: body_facts[key]
+                                          for key in ("Ort", *LOCATION_LABELS)
+                                          if key in body_facts})
             add_photos(listing, detail, detail_url)
         listings.append(listing)
     return listings
@@ -436,8 +444,8 @@ def arche(reader: PageReader, url: str) -> list[Listing]:
                               sex=clean(pet.get("Geschlecht")), breed=clean(pet.get("Rasse")),
                               age=clean(pet.get("Alter")), source_id=pet_id)
             listing.set_description(description)
-            keys = ("Geburtsdatum", "Kastriert", "Farbe",
-                    "Aufenthaltsort", "Aufnahmedatum", "Merkmale")
+            keys = ("Geburtsdatum", "Kastriert", "Farbe", "Ort",
+                    *LOCATION_LABELS, "Aufnahmedatum", "Merkmale")
             facts = {key: clean(pet.get(key)) for key in keys if pet.get(
                 key) not in (None, "0000-00-00")}
             facts["Eigenschaften"] = ", ".join(
@@ -455,17 +463,22 @@ class Source:
     name: str
     url: str
     fetch: Callable[[PageReader, str], list[Listing]] | None = None
+    default_location: str = ""
 
 
 SOURCES = (
     Source("graz", "Katzenhilfe Graz",
-           "https://katzenhilfe-graz.at/vermittlungstiere/", graz),
+           "https://katzenhilfe-graz.at/vermittlungstiere/", graz,
+           default_location="Graz"),
     Source("graz-extern", "Katzenhilfe Graz · Extern",
-           "https://katzenhilfe-graz.at/externe-vermittlung/", graz),
+           "https://katzenhilfe-graz.at/externe-vermittlung/", graz,
+           default_location="Graz"),
     Source("arche", "Arche Noah Graz",
-           "https://www.aktivertierschutz.at/katzenvergabe/", arche),
+           "https://www.aktivertierschutz.at/katzenvergabe/", arche,
+           default_location="Graz"),
     Source("land", "Landestierschutzverein",
-           "https://www.landestierschutzverein.at/wp/zu-vergeben/", land),
+           "https://www.landestierschutzverein.at/wp/zu-vergeben/", land,
+           default_location="Graz"),
     Source("tiereck", "Tiereck Wolfsberg",
            "https://www.tiereck.at/katzen/", tiereck),
     Source("sos", "SOS Katze", "https://soskatze.at/zuhause-gesucht", sos),

@@ -4,7 +4,7 @@
 
 Use `listings.json` for filtering and comparisons. `refreshed_at` is the catalog refresh time; see `sources` for each source's status and `snapshot_at`. `recent` means first seen by Katzenradar within `recent_window_days`, not newly posted. Exclude cards with `stale: true` when looking for up-to-date matches, and prefer non-stale links in `original_listings`. Even a fresh card does not confirm availability.
 
-`location` is the location explicitly given in the listing, or `null` if unknown. Do not infer it from the shelter. `sex_categories` uses `kater` and `kaetzin`; joint listings can contain both. Use `original_listings[].url` to cite the shelter and `page_url` to link to the corresponding catalog card. Resolve relative links against the file containing them.
+`location` is the listed location when available. Without one, it defaults to Graz for Katzenhilfe Graz (including external listings), Arche Noah and Landestierschutzverein, and is `null` for other sources. `sex_categories` uses `kater` and `kaetzin`; joint listings can contain both. Use `original_listings[].url` to cite the shelter and `page_url` to link to the corresponding catalog card. Resolve relative links against the file containing them.
 
 ## Catalog
 

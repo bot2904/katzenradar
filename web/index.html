@@ -47,7 +47,7 @@
             <option value="kaetzin">Kätzin</option>
           </select>
         </label>
-        <label>Ort laut Inserat
+        <label>Ort
           <select id="location" name="location">
             <option value="">Alle Orte</option>
             {% for location in locations %}
@@ -146,7 +146,7 @@
     <section class="sources" id="quellen" aria-labelledby="sources-title">
       <h2 id="sources-title">Quellen &amp; Stand</h2>
       <p class="catalog-meta"><strong>Katalogstand:</strong> <time datetime="{{ now }}">{{ now | austria }}</time>. Verfügbarkeit bitte direkt beim Verein prüfen; der Katalog bestätigt sie nicht.</p>
-      <p class="catalog-meta">„Neu entdeckt“ heißt: von Katzenradar in den letzten {{ recent_days }} Tagen erstmals gesehen, nicht neu veröffentlicht. „Nicht aktualisiert“ kennzeichnet einen älteren Quellenstand. Fehlt der Ort im Inserat, ist der Aufenthaltsort unbekannt. Einige Quellen listen auch Katzen außerhalb der Steiermark.</p>
+      <p class="catalog-meta">„Neu entdeckt“ heißt: von Katzenradar in den letzten {{ recent_days }} Tagen erstmals gesehen, nicht neu veröffentlicht. „Nicht aktualisiert“ kennzeichnet einen älteren Quellenstand. Ohne Ortsangabe wird für Katzenhilfe Graz, Arche Noah und Landestierschutzverein Graz angezeigt. Bei anderen Quellen bleibt der Aufenthaltsort unbekannt. Einige Quellen listen auch Katzen außerhalb der Steiermark.</p>
       <ul>
         {% for entry in statuses %}
         <li>

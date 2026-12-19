@@ -93,12 +93,14 @@ class SourceTests(unittest.TestCase):
         url = SOURCES[1].url
         empty = "<div class='wp-block-post-content'>Aktuell gibt es keine externen Vermittlungsgesuche.</div>"
         self.assertEqual(graz(FixtureReader({url: empty}), url), [])
-        inline = "<div class='wp-block-post-content'><h2>Luna</h2><p>Alter: 2 Jahre</p></div>"
+        inline = """<div class='wp-block-post-content'><h2>Luna</h2>
+            <p>Alter: 2 Jahre<br>Standort: Leibnitz</p></div>"""
         reader = FixtureReader({url: inline})
         entry, = graz(reader, url)
         self.assertEqual(
             (entry.name, entry.age, entry.shared_url), ("Luna", "2 Jahre", True))
         self.assertEqual(entry.published_on, "")
+        self.assertEqual(entry.facts["Ort"], "Leibnitz")
         self.assertFalse(reader.wp_queries)
         with self.assertRaises(SourceError):
             graz(FixtureReader(
@@ -107,7 +109,8 @@ class SourceTests(unittest.TestCase):
     def test_arche_uses_all_pages_and_skips_reserved(self):
         url = SOURCES[2].url
         pet = {"Id": 42, "TierartId": "2", "Name": "Susi", "BeschreibungNurText": "sch&ouml;n",
-               "Bilder": ["/images/animals/42/Pet 1.jpg"], "Rasse": "EKH", "Aufnahmedatum": "2026-04-05"}
+               "Bilder": ["/images/animals/42/Pet 1.jpg"], "Rasse": "EKH",
+               "Aufenthaltsort": "Voitsberg", "Aufnahmedatum": "2026-04-05"}
         reserved = {**pet, "Id": 5, "Reserviert": "1"}
         reader = FixtureReader(responses={1: {"petsPage": [reserved], "pageCount": 2},
                                           2: {"petsPage": [pet], "pageCount": 2}})
@@ -115,6 +118,7 @@ class SourceTests(unittest.TestCase):
         self.assertIn("kwm_pf_id=42", entry.url)
         self.assertEqual(entry.description, "schön")
         self.assertEqual(entry.facts["Aufnahmedatum"], "2026-04-05")
+        self.assertEqual(entry.facts["Ort"], "Voitsberg")
         self.assertTrue(entry.images[0].endswith(
             "/Tier-Management/images/animals/42/Pet%201.jpg"))
         self.assertEqual(
@@ -130,12 +134,14 @@ class SourceTests(unittest.TestCase):
               <li class="isotope-item cat-19 cat-27"><h4>Kleintier</h4></li>
               <li class="isotope-item cat-18"><h4>Vermittelt</h4></li>
             </ul>""", cat: """
-            <div class="portfolio_category-katzen"><div class="pet-content">Hallo!</div>
+            <div class="portfolio_category-katzen"><div class="pet-content">
+              <p>Hallo! Ich suche ein Zuhause.</p><p>Aufenthaltsort: Gratkorn</p></div>
               <div class="animal-facts"><ul><li>Rasse: EKH</li><li>Alter/Geschlecht:
                 2 <i class="fa-mars"></i></li></ul></div></div>"""})
         entry, = land(reader, url)
         self.assertEqual((entry.name, entry.breed, entry.age,
                          entry.sex), ("Leo", "EKH", "2", "männlich"))
+        self.assertEqual(entry.facts["Ort"], "Gratkorn")
 
     def test_land_reads_sex_from_body_when_structured_facts_are_missing(self):
         url = SOURCES[3].url
