@@ -25,7 +25,7 @@ uv run --locked python -m unittest discover -s tests -v
 2. In **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. Ensure the workflow token can create and update the `cat-monitor-state` branch; do not require pull requests on that state branch.
 3. In **Actions → Refresh cat listings and deploy Pages**, choose **Run workflow** from the default branch. The `github-pages` deployment links to the resulting site.
 
-The workflow in [`.github/workflows/pages.yml`](.github/workflows/pages.yml) runs daily at **10:30 Europe/Vienna** and whenever commits are pushed to `main`. Scheduled runs are best-effort, and GitHub can disable schedules in inactive public repositories. Use the same workflow for a manual refresh.
+The workflow in [`.github/workflows/pages.yml`](.github/workflows/pages.yml) is scheduled daily at **04:30, 10:30, 16:30, and 22:30 Europe/Vienna** and also runs whenever commits are pushed to `main`. Scheduled runs are best-effort, and GitHub can disable schedules in inactive public repositories. Use the same workflow for a manual refresh.
 
 The workflow creates a separate `cat-monitor-state` branch for first-seen history and source snapshots. Keep the branch when updating the project; deleting it resets history. The `github-pages` deployment uploads only `dist/`. In a public repository the state branch is also public; it contains listing excerpts and metadata, not credentials. Before publishing, confirm you may display the sources' content and images. To skip embedding photos, set the Actions repository variable `PAGES_NO_PHOTOS` to `true`. Photos are linked from the original hosts, not downloaded or rehosted.
 
