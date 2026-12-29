@@ -2,6 +2,56 @@
   "archive": [
     {
       "aliases": [
+        "photo:henri:https://www.tiereck.at/images/katzen/525/4301-1790538029-35445700.jpg",
+        "photo:henri:https://www.tiereck.at/images/katzen/525/4301-1790538032-03611600.jpg",
+        "photo:henri:https://www.tiereck.at/images/katzen/525/4301-1790538039-31652500.jpg",
+        "photo:henri:https://www.tiereck.at/images/katzen/525/4301-1790538041-93078300.jpg",
+        "photo:henri:https://www.tiereck.at/images/katzen/525/4301-1790538048-92465300.jpg",
+        "photo:henri:https://www.tiereck.at/images/katzen/525/4301-1790538053-30786700.jpg",
+        "photo:henri:https://www.tiereck.at/images/katzen/525/4301-1791659092-97385700.jpg",
+        "photo:henri:https://www.tiereck.at/images/katzen/525/4301-1796757620-37127900.jpg",
+        "photo:henri:https://www.tiereck.at/images/katzen/525/4301-1796757623-01006600.jpg",
+        "url:https://www.tiereck.at/katzen/henri1"
+      ],
+      "disappeared_at": "2026-12-29T21:53:34+00:00",
+      "image": "https://www.tiereck.at/images/katzen/525/4301-1796757620-37127900.jpg",
+      "name": "Henri",
+      "sources": {
+        "Tiereck Wolfsberg": "https://www.tiereck.at/katzen/"
+      }
+    },
+    {
+      "aliases": [
+        "photo:maurice:https://www.tiereck.at/images/katzen/525/4302-1790538129-56403000.jpg",
+        "photo:maurice:https://www.tiereck.at/images/katzen/525/4302-1790538132-15479000.jpg",
+        "photo:maurice:https://www.tiereck.at/images/katzen/525/4302-1790538138-01933300.jpg",
+        "photo:maurice:https://www.tiereck.at/images/katzen/525/4302-1790538143-77318200.jpg",
+        "photo:maurice:https://www.tiereck.at/images/katzen/525/4302-1790538147-26356300.jpg",
+        "photo:maurice:https://www.tiereck.at/images/katzen/525/4302-1791659157-84659500.jpg",
+        "photo:maurice:https://www.tiereck.at/images/katzen/525/4302-1791659160-54877400.jpg",
+        "photo:maurice:https://www.tiereck.at/images/katzen/525/4302-1791659170-94088300.jpg",
+        "photo:maurice:https://www.tiereck.at/images/katzen/525/4302-1791659173-76092600.jpg",
+        "photo:maurice:https://www.tiereck.at/images/katzen/525/4302-1791659822-19531400.jpg",
+        "photo:maurice:https://www.tiereck.at/images/katzen/525/4302-1794168791-87313500.jpg",
+        "photo:maurice:https://www.tiereck.at/images/katzen/525/4302-1796758615-80626500.jpg",
+        "photo:maurice:https://www.tiereck.at/images/katzen/525/4302-1796758618-41181400.jpg",
+        "photo:maurice:https://www.tiereck.at/images/katzen/525/4302-1796758628-10338000.jpg",
+        "photo:maurice:https://www.tiereck.at/images/katzen/525/4302-1796758630-72669100.jpg",
+        "photo:maurice:https://www.tiereck.at/images/katzen/525/4302-1796758639-73761300.jpg",
+        "photo:maurice:https://www.tiereck.at/images/katzen/525/4302-1796758642-47378800.jpg",
+        "photo:maurice:https://www.tiereck.at/images/katzen/525/4302-1796758649-81098500.jpg",
+        "photo:maurice:https://www.tiereck.at/images/katzen/525/4302-1796758652-42913200.jpg",
+        "url:https://www.tiereck.at/katzen/maurice1"
+      ],
+      "disappeared_at": "2026-12-29T21:53:34+00:00",
+      "image": "https://www.tiereck.at/images/katzen/525/4302-1796758642-47378800.jpg",
+      "name": "Maurice",
+      "sources": {
+        "Tiereck Wolfsberg": "https://www.tiereck.at/katzen/"
+      }
+    },
+    {
+      "aliases": [
         "photo:amira 25152:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/11/Auer-Welsbach-Gasse-scaled-e1795071902545-150x150.jpg",
         "photo:amira 25152:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/11/Auer-Welsbach-Gasse-scaled-e1795071902545-200x200.jpg",
         "photo:amira 25152:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/11/Auer-Welsbach-Gasse-scaled-e1795071902545-480x400_t.jpg",
@@ -231,6 +281,9 @@
     "photo:adonis 25141:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/12/Adonis-25141-scaled-e1797428685558-150x150.jpg": "katze-173b23c7df2c104e548f",
     "photo:adonis 25141:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/12/Adonis-25141-scaled-e1797428685558-200x200.jpg": "katze-173b23c7df2c104e548f",
     "photo:adonis 25141:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/12/Adonis-25141-scaled-e1797428685558-480x400_t.jpg": "katze-173b23c7df2c104e548f",
+    "photo:albus:https://www.tiereck.at/images/katzen/525/4452-1798461906-42583800.jpg": "katze-4ffb9d1b5b1319da7a29",
+    "photo:albus:https://www.tiereck.at/images/katzen/525/4452-1798568804-37047400.jpg": "katze-4ffb9d1b5b1319da7a29",
+    "photo:albus:https://www.tiereck.at/images/katzen/525/4452-1798568808-86576100.jpg": "katze-4ffb9d1b5b1319da7a29",
     "photo:alva:https://www.tiereck.at/images/katzen/525/4457-1797676148-76845200.jpg": "katze-d23352af6e2b1e5fabf4",
     "photo:alva:https://www.tiereck.at/images/katzen/525/4457-1797676151-39093100.jpg": "katze-d23352af6e2b1e5fabf4",
     "photo:amira 25152:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/11/Auer-Welsbach-Gasse-scaled-e1795071902545-150x150.jpg": "katze-1f3cb1a44f61f0453d87",
@@ -454,6 +507,9 @@
     "photo:santo 25105:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/12/Santo-25105-scaled-e1797860754695-200x200.jpg": "katze-18f62212440e308a16c4",
     "photo:santo 25105:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/12/Santo-25105-scaled-e1797860754695-480x400_t.jpg": "katze-18f62212440e308a16c4",
     "photo:scotti:https://archenoah.pet-manager.cloud/modules/Tier-Management/images/animals/321/Scotti.png": "katze-310dde7788559cb2b685",
+    "photo:selene:https://www.tiereck.at/images/katzen/525/4450-1798568310-34291400.jpg": "katze-ca5914044d02274f1504",
+    "photo:selene:https://www.tiereck.at/images/katzen/525/4450-1798568311-67518400.jpg": "katze-ca5914044d02274f1504",
+    "photo:selene:https://www.tiereck.at/images/katzen/525/4450-1798568315-66312600.jpg": "katze-ca5914044d02274f1504",
     "photo:shayla:https://www.tiereck.at/images/katzen/525/4459-1797929368-97032300.jpg": "katze-f7ef40c117c2d392f50c",
     "photo:shayla:https://www.tiereck.at/images/katzen/525/4459-1798046818-13934900.jpg": "katze-f7ef40c117c2d392f50c",
     "photo:smilla 25106:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/12/Smilla-25106-scaled-e1797859286872-150x150.jpg": "katze-527862bded7d022d2636",
@@ -503,6 +559,9 @@
     "photo:valentino 25140:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/11/Vorbeckstrasse_11.11.26-scaled-e1794491358667-200x200.jpg": "katze-3ca0bf18fc055fde7546",
     "photo:valentino 25140:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/11/Vorbeckstrasse_11.11.26-scaled-e1794491358667-480x400_t.jpg": "katze-3ca0bf18fc055fde7546",
     "photo:wasabi & whisky:https://katzenhilfe-graz.at/wp-content/uploads/2024/10/Wasabi-Whisky-3-700x700.jpg": "katze-c03b77126d307f4ea609",
+    "photo:yuki:https://www.tiereck.at/images/katzen/525/4451-1798461932-60450200.jpg": "katze-6ba65dc710b1f6e089a5",
+    "photo:yuki:https://www.tiereck.at/images/katzen/525/4451-1798569153-87062100.jpg": "katze-6ba65dc710b1f6e089a5",
+    "photo:yuki:https://www.tiereck.at/images/katzen/525/4451-1798569155-39410600.jpg": "katze-6ba65dc710b1f6e089a5",
     "sos-pair:gratkorn:falco & suki": "katze-5887f29959930ec3c553",
     "sos-pair:gratkorn:mona lisa & nena": "katze-83263ea4fd7978fea00b",
     "url:https://katzenhilfe-graz.at/cara-churro-biscuit": "katze-cc105a64f22681790bd1",
@@ -548,6 +607,7 @@
     "url:https://www.landestierschutzverein.at/wp/portfolios/smilla-25106": "katze-527862bded7d022d2636",
     "url:https://www.landestierschutzverein.at/wp/portfolios/ungerdorf-bei-gleisdorf": "katze-1bf6d56254aefc8280ed",
     "url:https://www.landestierschutzverein.at/wp/portfolios/vorbeckstrasse": "katze-3ca0bf18fc055fde7546",
+    "url:https://www.tiereck.at/katzen/albus": "katze-4ffb9d1b5b1319da7a29",
     "url:https://www.tiereck.at/katzen/alva": "katze-d23352af6e2b1e5fabf4",
     "url:https://www.tiereck.at/katzen/bitsy": "katze-ab44bc8b93bf461c4e69",
     "url:https://www.tiereck.at/katzen/blondie1": "katze-e4d5608a60661cbfa898",
@@ -564,10 +624,12 @@
     "url:https://www.tiereck.at/katzen/milena": "katze-788c2687800fa62eb0cc",
     "url:https://www.tiereck.at/katzen/mimi11": "katze-e25f6620028483d9b723",
     "url:https://www.tiereck.at/katzen/olaf1": "katze-98971c50ed5c90ff6cf7",
+    "url:https://www.tiereck.at/katzen/selene": "katze-ca5914044d02274f1504",
     "url:https://www.tiereck.at/katzen/shayla": "katze-f7ef40c117c2d392f50c",
     "url:https://www.tiereck.at/katzen/stanislaus2": "katze-9e5bae4d50fc04913773",
     "url:https://www.tiereck.at/katzen/steve2": "katze-b26f978d5149b407f7eb",
-    "url:https://www.tiereck.at/katzen/valentina1": "katze-9e4f082d6878c42811ce"
+    "url:https://www.tiereck.at/katzen/valentina1": "katze-9e4f082d6878c42811ce",
+    "url:https://www.tiereck.at/katzen/yuki4": "katze-6ba65dc710b1f6e089a5"
   },
   "history": {
     "id:arche:269": "2026-12-19T00:06:47+00:00",
@@ -584,6 +646,9 @@
     "photo:adonis 25141:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/12/Adonis-25141-scaled-e1797428685558-150x150.jpg": "2026-12-19T00:06:47+00:00",
     "photo:adonis 25141:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/12/Adonis-25141-scaled-e1797428685558-200x200.jpg": "2026-12-19T00:06:47+00:00",
     "photo:adonis 25141:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/12/Adonis-25141-scaled-e1797428685558-480x400_t.jpg": "2026-12-19T00:06:47+00:00",
+    "photo:albus:https://www.tiereck.at/images/katzen/525/4452-1798461906-42583800.jpg": "2026-12-29T21:53:34+00:00",
+    "photo:albus:https://www.tiereck.at/images/katzen/525/4452-1798568804-37047400.jpg": "2026-12-29T21:53:34+00:00",
+    "photo:albus:https://www.tiereck.at/images/katzen/525/4452-1798568808-86576100.jpg": "2026-12-29T21:53:34+00:00",
     "photo:alva:https://www.tiereck.at/images/katzen/525/4457-1797676148-76845200.jpg": "2026-12-28T12:03:39+00:00",
     "photo:alva:https://www.tiereck.at/images/katzen/525/4457-1797676151-39093100.jpg": "2026-12-28T12:03:39+00:00",
     "photo:amira 25152:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/11/Auer-Welsbach-Gasse-scaled-e1795071902545-150x150.jpg": "2026-12-21T22:41:27+00:00",
@@ -807,6 +872,9 @@
     "photo:santo 25105:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/12/Santo-25105-scaled-e1797860754695-200x200.jpg": "2026-12-21T22:41:27+00:00",
     "photo:santo 25105:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/12/Santo-25105-scaled-e1797860754695-480x400_t.jpg": "2026-12-21T22:41:27+00:00",
     "photo:scotti:https://archenoah.pet-manager.cloud/modules/Tier-Management/images/animals/321/Scotti.png": "2026-12-29T00:15:31+00:00",
+    "photo:selene:https://www.tiereck.at/images/katzen/525/4450-1798568310-34291400.jpg": "2026-12-29T21:53:34+00:00",
+    "photo:selene:https://www.tiereck.at/images/katzen/525/4450-1798568311-67518400.jpg": "2026-12-29T21:53:34+00:00",
+    "photo:selene:https://www.tiereck.at/images/katzen/525/4450-1798568315-66312600.jpg": "2026-12-29T21:53:34+00:00",
     "photo:shayla:https://www.tiereck.at/images/katzen/525/4459-1797929368-97032300.jpg": "2026-12-22T10:37:03+00:00",
     "photo:shayla:https://www.tiereck.at/images/katzen/525/4459-1798046818-13934900.jpg": "2026-12-22T10:37:03+00:00",
     "photo:smilla 25106:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/12/Smilla-25106-scaled-e1797859286872-150x150.jpg": "2026-12-21T22:41:27+00:00",
@@ -856,6 +924,9 @@
     "photo:valentino 25140:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/11/Vorbeckstrasse_11.11.26-scaled-e1794491358667-200x200.jpg": "2026-12-19T00:06:47+00:00",
     "photo:valentino 25140:https://www.landestierschutzverein.at/wp/wp-content/uploads/2026/11/Vorbeckstrasse_11.11.26-scaled-e1794491358667-480x400_t.jpg": "2026-12-19T00:06:47+00:00",
     "photo:wasabi & whisky:https://katzenhilfe-graz.at/wp-content/uploads/2024/10/Wasabi-Whisky-3-700x700.jpg": "2026-12-19T00:06:47+00:00",
+    "photo:yuki:https://www.tiereck.at/images/katzen/525/4451-1798461932-60450200.jpg": "2026-12-29T21:53:34+00:00",
+    "photo:yuki:https://www.tiereck.at/images/katzen/525/4451-1798569153-87062100.jpg": "2026-12-29T21:53:34+00:00",
+    "photo:yuki:https://www.tiereck.at/images/katzen/525/4451-1798569155-39410600.jpg": "2026-12-29T21:53:34+00:00",
     "sos-pair:gratkorn:falco & suki": "2026-12-19T00:06:47+00:00",
     "sos-pair:gratkorn:mona lisa & nena": "2026-12-19T00:06:47+00:00",
     "url:https://katzenhilfe-graz.at/cara-churro-biscuit": "2026-12-19T00:06:47+00:00",
@@ -901,6 +972,7 @@
     "url:https://www.landestierschutzverein.at/wp/portfolios/smilla-25106": "2026-12-21T22:41:27+00:00",
     "url:https://www.landestierschutzverein.at/wp/portfolios/ungerdorf-bei-gleisdorf": "2026-12-28T12:03:39+00:00",
     "url:https://www.landestierschutzverein.at/wp/portfolios/vorbeckstrasse": "2026-12-19T00:06:47+00:00",
+    "url:https://www.tiereck.at/katzen/albus": "2026-12-29T21:53:34+00:00",
     "url:https://www.tiereck.at/katzen/alva": "2026-12-28T12:03:39+00:00",
     "url:https://www.tiereck.at/katzen/bitsy": "2026-12-19T00:06:47+00:00",
     "url:https://www.tiereck.at/katzen/blondie1": "2026-12-19T00:06:47+00:00",
@@ -917,10 +989,12 @@
     "url:https://www.tiereck.at/katzen/milena": "2026-12-19T00:06:47+00:00",
     "url:https://www.tiereck.at/katzen/mimi11": "2026-12-22T10:37:03+00:00",
     "url:https://www.tiereck.at/katzen/olaf1": "2026-12-19T00:06:47+00:00",
+    "url:https://www.tiereck.at/katzen/selene": "2026-12-29T21:53:34+00:00",
     "url:https://www.tiereck.at/katzen/shayla": "2026-12-22T10:37:03+00:00",
     "url:https://www.tiereck.at/katzen/stanislaus2": "2026-12-27T19:55:20+00:00",
     "url:https://www.tiereck.at/katzen/steve2": "2026-12-19T00:06:47+00:00",
-    "url:https://www.tiereck.at/katzen/valentina1": "2026-12-19T00:06:47+00:00"
+    "url:https://www.tiereck.at/katzen/valentina1": "2026-12-19T00:06:47+00:00",
+    "url:https://www.tiereck.at/katzen/yuki4": "2026-12-29T21:53:34+00:00"
   },
   "snapshots": {
     "arche": {
@@ -1226,7 +1300,7 @@
       "listings": []
     },
     "land": {
-      "at": "2026-12-29T11:28:24+00:00",
+      "at": "2026-12-29T21:53:34+00:00",
       "listings": [
         {
           "age": "3",
@@ -1476,7 +1550,7 @@
       ]
     },
     "sos": {
-      "at": "2026-12-29T11:28:24+00:00",
+      "at": "2026-12-29T21:53:34+00:00",
       "listings": [
         {
           "age": "6 Monate 3 Wochen",
@@ -1598,42 +1672,8 @@
       ]
     },
     "tiereck": {
-      "at": "2026-12-29T11:28:24+00:00",
+      "at": "2026-12-29T21:53:34+00:00",
       "listings": [
-        {
-          "age": "7 Monate",
-          "breed": "",
-          "description": "Mimi & Shayla – zweimal umgezogen, jetzt soll es für immer sein! Wir sind Mimi und Shayla und obwohl unser Leben noch gar nicht so lange dauert, mussten wir bereits zweimal unser Zuhause wechseln. Das möchten wir kein drittes Mal erleben! Deshalb wünschen wir uns Menschen, bei denen wir endlich ankommen dürfen und für immer bleiben können. Wir sind zwei verschmuste, liebe und zutrauliche Katzenmädchen, die gerne die Nähe ihrer Menschen genießen. Wir wünschen uns ein…",
-          "facts": {
-            "Artgenossen notwendig": "Ja, Vermittlung nur gemeinsam (Pärchen)",
-            "Charakter": "verspielt",
-            "Corona/FIP": "nicht getestet",
-            "FIV": "nicht getestet",
-            "FeLV": "nicht getestet",
-            "Fellfarbe(n)": "schwarz",
-            "Fellmuster": "einfärbig",
-            "Gechipt": "ja",
-            "Gemüt": "zutraulich",
-            "Haartyp": "kurz",
-            "Hunde": "eventuell (unbek.)",
-            "Kastriert": "nein",
-            "Kinder": "ja",
-            "Nötiger Lebensraum": "drinnen & draußen",
-            "Parasitenbehandlung": "ja",
-            "Untersucht": "ja"
-          },
-          "health": [],
-          "images": [
-            "https://www.tiereck.at/images/katzen/525/4459-1797929368-97032300.jpg",
-            "https://www.tiereck.at/images/katzen/525/4459-1798046818-13934900.jpg"
-          ],
-          "name": "Shayla",
-          "published_on": "",
-          "sex": "weiblich",
-          "shared_url": false,
-          "source_id": "",
-          "url": "https://www.tiereck.at/katzen/shayla"
-        },
         {
           "age": "7 Monate",
           "breed": "",
@@ -1658,9 +1698,41 @@
           },
           "health": [],
           "images": [
+            "https://www.tiereck.at/images/katzen/525/4459-1798046818-13934900.jpg"
+          ],
+          "name": "Shayla",
+          "published_on": "",
+          "sex": "weiblich",
+          "shared_url": false,
+          "source_id": "",
+          "url": "https://www.tiereck.at/katzen/shayla"
+        },
+        {
+          "age": "7 Monate",
+          "breed": "",
+          "description": "Mimi & Shayla – zweimal umgezogen, jetzt soll es für immer sein! Wir sind Mimi und Shayla und obwohl unser Leben noch gar nicht so lange dauert, mussten wir bereits zweimal unser Zuhause wechseln. Das möchten wir kein drittes Mal erleben! Deshalb wünschen wir uns Menschen, bei denen wir endlich ankommen dürfen und für immer bleiben können. Wir sind zwei verschmuste, liebe und zutrauliche Katzenmädchen, die gerne die Nähe ihrer Menschen genießen. Wir wünschen uns ein…",
+          "facts": {
+            "Artgenossen notwendig": "Ja, Vermittlung nur gemeinsam (Pärchen)",
+            "Charakter": "verspielt",
+            "Corona/FIP": "nicht getestet",
+            "FIV": "negativ",
+            "FeLV": "nicht getestet",
+            "Fellfarbe(n)": "schwarz",
+            "Fellmuster": "einfärbig",
+            "Gechipt": "ja",
+            "Gemüt": "zutraulich",
+            "Haartyp": "kurz",
+            "Hunde": "eventuell (unbek.)",
+            "Kastriert": "nein",
+            "Kinder": "ja",
+            "Nötiger Lebensraum": "drinnen & draußen",
+            "Parasitenbehandlung": "ja",
+            "Untersucht": "ja"
+          },
+          "health": [],
+          "images": [
             "https://www.tiereck.at/images/katzen/525/4458-1797929321-16693000.jpg",
-            "https://www.tiereck.at/images/katzen/525/4458-1797929312-11746000.jpg",
-            "https://www.tiereck.at/images/katzen/525/4458-1797929329-25538800.jpg"
+            "https://www.tiereck.at/images/katzen/525/4458-1797929312-11746000.jpg"
           ],
           "name": "Mimi",
           "published_on": "",
@@ -1739,6 +1811,111 @@
         {
           "age": "4 Monate",
           "breed": "",
+          "description": "Hallo ich bin Albus! Gemeinsam mit meinem Bruder und meiner Schwester wurden wir von einer Streunerkatze in einem Stall geboren. Wir tappten in die Falle einer Tierschützerin, die hat uns nun mit nach Hause genommen. Wir finden das allerdings nicht so toll und haben aktuell noch sehr Angst. Unsere Pflegemama sagt es wäre toll wenn sich ein Zuhause finden lässt, denn sonst werden wir wenn wir alt genug sind kastriert und zurück auf den Bauernhof gebracht. Wir suchen (am…",
+          "facts": {
+            "Artgenossen notwendig": "noch unbekannt",
+            "Charakter": "verspielt",
+            "Corona/FIP": "nicht getestet",
+            "FIV": "nicht getestet",
+            "FeLV": "nicht getestet",
+            "Fellfarbe(n)": "schwarz weiß",
+            "Fellmuster": "gefleckt",
+            "Gechipt": "ja",
+            "Gemüt": "vorsichtig",
+            "Haartyp": "kurz",
+            "Hunde": "eventuell (unbek.)",
+            "Kastriert": "nein",
+            "Kinder": "nein",
+            "Nötiger Lebensraum": "drinnen & draußen",
+            "Parasitenbehandlung": "ja",
+            "Untersucht": "ja"
+          },
+          "health": [],
+          "images": [
+            "https://www.tiereck.at/images/katzen/525/4452-1798568808-86576100.jpg",
+            "https://www.tiereck.at/images/katzen/525/4452-1798568804-37047400.jpg",
+            "https://www.tiereck.at/images/katzen/525/4452-1798461906-42583800.jpg"
+          ],
+          "name": "Albus",
+          "published_on": "",
+          "sex": "männlich",
+          "shared_url": false,
+          "source_id": "",
+          "url": "https://www.tiereck.at/katzen/albus"
+        },
+        {
+          "age": "4 Monate",
+          "breed": "",
+          "description": "Hallo ich bin Yuki! Gemeinsam mit meiner Schwester und meinem Bruder wurden wir von einer Streunerkatze in einem Stall geboren. Wir tappten in die Falle einer Tierschützerin, die hat uns nun mit nach Hause genommen. Wir finden das allerdings nicht so toll und haben aktuell noch sehr Angst. Unsere Pflegemama sagt es wäre toll wenn sich ein Zuhause finden lässt, denn sonst werden wir wenn wir alt genug sind kastriert und zurück auf den Bauernhof gebracht. Wir suchen (am…",
+          "facts": {
+            "Artgenossen notwendig": "noch unbekannt",
+            "Charakter": "verspielt",
+            "Corona/FIP": "nicht getestet",
+            "FIV": "nicht getestet",
+            "FeLV": "nicht getestet",
+            "Fellfarbe(n)": "schwarz weiß",
+            "Fellmuster": "gefleckt",
+            "Gechipt": "ja",
+            "Gemüt": "vorsichtig",
+            "Haartyp": "kurz",
+            "Hunde": "eventuell (unbek.)",
+            "Kastriert": "nein",
+            "Kinder": "nein",
+            "Nötiger Lebensraum": "drinnen & draußen",
+            "Parasitenbehandlung": "ja",
+            "Untersucht": "ja"
+          },
+          "health": [],
+          "images": [
+            "https://www.tiereck.at/images/katzen/525/4451-1798569155-39410600.jpg",
+            "https://www.tiereck.at/images/katzen/525/4451-1798569153-87062100.jpg",
+            "https://www.tiereck.at/images/katzen/525/4451-1798461932-60450200.jpg"
+          ],
+          "name": "Yuki",
+          "published_on": "",
+          "sex": "männlich",
+          "shared_url": false,
+          "source_id": "",
+          "url": "https://www.tiereck.at/katzen/yuki4"
+        },
+        {
+          "age": "4 Monate",
+          "breed": "",
+          "description": "Hallo ich bin Selene! Gemeinsam mit meinen zwei Brüdern wurden wir von einer Streunerkatze in einem Stall geboren. Wir tappten in die Falle einer Tierschützerin, die hat uns nun mit nach Hause genommen. Wir finden das allerdings nicht so toll und haben aktuell noch sehr Angst. Unsere Pflegemama sagt es wäre toll wenn sich ein Zuhause finden lässt, denn sonst werden wir wenn wir alt genug sind kastriert und zurück auf den Bauernhof gebracht. Wir suchen (am liebsten zu dritt)…",
+          "facts": {
+            "Artgenossen notwendig": "noch unbekannt",
+            "Charakter": "verspielt",
+            "Corona/FIP": "nicht getestet",
+            "FIV": "nicht getestet",
+            "FeLV": "nicht getestet",
+            "Fellfarbe(n)": "schwarz weiß rot",
+            "Fellmuster": "gefleckt",
+            "Gechipt": "ja",
+            "Gemüt": "vorsichtig",
+            "Haartyp": "kurz",
+            "Hunde": "eventuell (unbek.)",
+            "Kastriert": "nein",
+            "Kinder": "nein",
+            "Nötiger Lebensraum": "drinnen & draußen",
+            "Parasitenbehandlung": "ja",
+            "Untersucht": "ja"
+          },
+          "health": [],
+          "images": [
+            "https://www.tiereck.at/images/katzen/525/4450-1798568311-67518400.jpg",
+            "https://www.tiereck.at/images/katzen/525/4450-1798568315-66312600.jpg",
+            "https://www.tiereck.at/images/katzen/525/4450-1798568310-34291400.jpg"
+          ],
+          "name": "Selene",
+          "published_on": "",
+          "sex": "weiblich",
+          "shared_url": false,
+          "source_id": "",
+          "url": "https://www.tiereck.at/katzen/selene"
+        },
+        {
+          "age": "4 Monate",
+          "breed": "",
           "description": "Wir sind Hope und Happy – zwei unzertrennliche Schwestern, die vermutlich ausgesetzt wurden. Nachdem Hope bereits ein paar Tage früher bei einem Spaziergang entdeckt wurde, konnte glücklicherweise auch Happy gesichert werden, sodass wir nun wieder vereint in der sicheren Obhut von Tiereck sind. Gemeinsam werden wir nun liebevoll aufgepäppelt und dürfen uns erst einmal von unserem Start ins Leben erholen.",
           "facts": {
             "Artgenossen notwendig": "Ja, Vermittlung nur gemeinsam (Pärchen)",
@@ -1761,13 +1938,13 @@
           "health": [],
           "images": [
             "https://www.tiereck.at/images/katzen/525/4443-1796756911-32088500.jpg",
-            "https://www.tiereck.at/images/katzen/525/4443-1796756992-16419400.jpg",
-            "https://www.tiereck.at/images/katzen/525/4443-1796756971-72095500.jpg",
             "https://www.tiereck.at/images/katzen/525/4443-1796756962-75178600.jpg",
-            "https://www.tiereck.at/images/katzen/525/4443-1796756965-32080500.jpg",
-            "https://www.tiereck.at/images/katzen/525/4443-1796756984-17640800.jpg",
             "https://www.tiereck.at/images/katzen/525/4443-1796756981-12675900.jpg",
-            "https://www.tiereck.at/images/katzen/525/4443-1796756974-28490200.jpg"
+            "https://www.tiereck.at/images/katzen/525/4443-1796756974-28490200.jpg",
+            "https://www.tiereck.at/images/katzen/525/4443-1796756971-72095500.jpg",
+            "https://www.tiereck.at/images/katzen/525/4443-1796756984-17640800.jpg",
+            "https://www.tiereck.at/images/katzen/525/4443-1796756965-32080500.jpg",
+            "https://www.tiereck.at/images/katzen/525/4443-1796756992-16419400.jpg"
           ],
           "name": "Happy",
           "published_on": "",
@@ -1801,9 +1978,9 @@
           "health": [],
           "images": [
             "https://www.tiereck.at/images/katzen/525/4441-1796756459-64325200.jpg",
-            "https://www.tiereck.at/images/katzen/525/4441-1796756452-73567800.jpg",
             "https://www.tiereck.at/images/katzen/525/4441-1795375763-82817800.jpg",
             "https://www.tiereck.at/images/katzen/525/4441-1796756442-70569700.jpg",
+            "https://www.tiereck.at/images/katzen/525/4441-1796756452-73567800.jpg",
             "https://www.tiereck.at/images/katzen/525/4441-1796756439-98819300.jpg",
             "https://www.tiereck.at/images/katzen/525/4441-1796756449-86276500.jpg"
           ],
@@ -1830,7 +2007,7 @@
             "Gemüt": "vorsichtig",
             "Haartyp": "kurz",
             "Hunde": "eventuell (unbek.)",
-            "Kastriert": "nein",
+            "Kastriert": "ja",
             "Kinder": "nein",
             "Nötiger Lebensraum": "drinnen & draußen",
             "Parasitenbehandlung": "ja",
@@ -1839,9 +2016,9 @@
           "health": [],
           "images": [
             "https://www.tiereck.at/images/katzen/525/4418-1797086851-32698100.jpg",
+            "https://www.tiereck.at/images/katzen/525/4418-1794149644-79402200.jpg",
             "https://www.tiereck.at/images/katzen/525/4418-1797086850-26491500.jpg",
-            "https://www.tiereck.at/images/katzen/525/4418-1794149494-19759800.jpg",
-            "https://www.tiereck.at/images/katzen/525/4418-1794149644-79402200.jpg"
+            "https://www.tiereck.at/images/katzen/525/4418-1794149494-19759800.jpg"
           ],
           "name": "Blondie",
           "published_on": "",
@@ -1875,16 +2052,16 @@
           "health": [],
           "images": [
             "https://www.tiereck.at/images/katzen/525/4403-1796758788-23182900.jpg",
-            "https://www.tiereck.at/images/katzen/525/4403-1794684773-56460100.jpg",
-            "https://www.tiereck.at/images/katzen/525/4403-1792933365-18196200.jpg",
-            "https://www.tiereck.at/images/katzen/525/4403-1794170129-62862700.jpg",
-            "https://www.tiereck.at/images/katzen/525/4403-1794684781-53369100.jpg",
             "https://www.tiereck.at/images/katzen/525/4403-1792933362-50314200.jpg",
-            "https://www.tiereck.at/images/katzen/525/4403-1794684778-91280800.jpg",
-            "https://www.tiereck.at/images/katzen/525/4403-1794170126-85472000.jpg",
             "https://www.tiereck.at/images/katzen/525/4403-1794170150-44429100.jpg",
             "https://www.tiereck.at/images/katzen/525/4403-1794170139-09072400.jpg",
-            "https://www.tiereck.at/images/katzen/525/4403-1794170141-77311800.jpg"
+            "https://www.tiereck.at/images/katzen/525/4403-1794170129-62862700.jpg",
+            "https://www.tiereck.at/images/katzen/525/4403-1792933365-18196200.jpg",
+            "https://www.tiereck.at/images/katzen/525/4403-1794170126-85472000.jpg",
+            "https://www.tiereck.at/images/katzen/525/4403-1794684773-56460100.jpg",
+            "https://www.tiereck.at/images/katzen/525/4403-1794170141-77311800.jpg",
+            "https://www.tiereck.at/images/katzen/525/4403-1794684778-91280800.jpg",
+            "https://www.tiereck.at/images/katzen/525/4403-1794684781-53369100.jpg"
           ],
           "name": "Milena",
           "published_on": "",
@@ -1918,26 +2095,26 @@
           "health": [],
           "images": [
             "https://www.tiereck.at/images/katzen/525/4402-1796758941-76312100.jpg",
-            "https://www.tiereck.at/images/katzen/525/4402-1794686604-46100000.jpg",
-            "https://www.tiereck.at/images/katzen/525/4402-1796758938-70688100.jpg",
-            "https://www.tiereck.at/images/katzen/525/4402-1794172399-29267600.jpg",
-            "https://www.tiereck.at/images/katzen/525/4402-1794172376-61574600.jpg",
-            "https://www.tiereck.at/images/katzen/525/4402-1794172391-11875900.jpg",
-            "https://www.tiereck.at/images/katzen/525/4402-1794686601-75922000.jpg",
-            "https://www.tiereck.at/images/katzen/525/4402-1792933512-11829700.jpg",
-            "https://www.tiereck.at/images/katzen/525/4402-1794172411-57817600.jpg",
             "https://www.tiereck.at/images/katzen/525/4402-1794172415-47340500.jpg",
-            "https://www.tiereck.at/images/katzen/525/4402-1794686596-26342200.jpg",
-            "https://www.tiereck.at/images/katzen/525/4402-1794686598-80493700.jpg",
-            "https://www.tiereck.at/images/katzen/525/4402-1795378470-63168300.jpg",
-            "https://www.tiereck.at/images/katzen/525/4402-1795378467-91365100.jpg",
-            "https://www.tiereck.at/images/katzen/525/4402-1792933522-56099000.jpg",
-            "https://www.tiereck.at/images/katzen/525/4402-1794172388-19860200.jpg",
-            "https://www.tiereck.at/images/katzen/525/4402-1795378473-40216800.jpg",
-            "https://www.tiereck.at/images/katzen/525/4402-1792933514-83082900.jpg",
-            "https://www.tiereck.at/images/katzen/525/4402-1794172404-27687300.jpg",
+            "https://www.tiereck.at/images/katzen/525/4402-1794172379-26248400.jpg",
+            "https://www.tiereck.at/images/katzen/525/4402-1794686604-46100000.jpg",
             "https://www.tiereck.at/images/katzen/525/4402-1794172423-45228000.jpg",
-            "https://www.tiereck.at/images/katzen/525/4402-1794172379-26248400.jpg"
+            "https://www.tiereck.at/images/katzen/525/4402-1794172404-27687300.jpg",
+            "https://www.tiereck.at/images/katzen/525/4402-1794686601-75922000.jpg",
+            "https://www.tiereck.at/images/katzen/525/4402-1796758938-70688100.jpg",
+            "https://www.tiereck.at/images/katzen/525/4402-1795378473-40216800.jpg",
+            "https://www.tiereck.at/images/katzen/525/4402-1792933522-56099000.jpg",
+            "https://www.tiereck.at/images/katzen/525/4402-1795378470-63168300.jpg",
+            "https://www.tiereck.at/images/katzen/525/4402-1794172391-11875900.jpg",
+            "https://www.tiereck.at/images/katzen/525/4402-1794172376-61574600.jpg",
+            "https://www.tiereck.at/images/katzen/525/4402-1792933512-11829700.jpg",
+            "https://www.tiereck.at/images/katzen/525/4402-1794172388-19860200.jpg",
+            "https://www.tiereck.at/images/katzen/525/4402-1794686598-80493700.jpg",
+            "https://www.tiereck.at/images/katzen/525/4402-1794686596-26342200.jpg",
+            "https://www.tiereck.at/images/katzen/525/4402-1794172411-57817600.jpg",
+            "https://www.tiereck.at/images/katzen/525/4402-1794172399-29267600.jpg",
+            "https://www.tiereck.at/images/katzen/525/4402-1792933514-83082900.jpg",
+            "https://www.tiereck.at/images/katzen/525/4402-1795378467-91365100.jpg"
           ],
           "name": "Valentina",
           "published_on": "",
@@ -1970,8 +2147,8 @@
           },
           "health": [],
           "images": [
-            "https://www.tiereck.at/images/katzen/525/4401-1796758744-98199800.jpg",
-            "https://www.tiereck.at/images/katzen/525/4401-1794169581-28272900.jpg"
+            "https://www.tiereck.at/images/katzen/525/4401-1794169581-28272900.jpg",
+            "https://www.tiereck.at/images/katzen/525/4401-1796758744-98199800.jpg"
           ],
           "name": "Mila",
           "published_on": "",
@@ -2005,9 +2182,9 @@
           "health": [],
           "images": [
             "https://www.tiereck.at/images/katzen/525/4396-1792915300-10639000.jpg",
+            "https://www.tiereck.at/images/katzen/525/4396-1794149528-57375100.jpg",
             "https://www.tiereck.at/images/katzen/525/4396-1792915298-48525700.jpg",
-            "https://www.tiereck.at/images/katzen/525/4396-1794149529-52878200.jpg",
-            "https://www.tiereck.at/images/katzen/525/4396-1794149528-57375100.jpg"
+            "https://www.tiereck.at/images/katzen/525/4396-1794149529-52878200.jpg"
           ],
           "name": "Buddy",
           "published_on": "",
@@ -2041,13 +2218,13 @@
           "health": [],
           "images": [
             "https://www.tiereck.at/images/katzen/525/4395-1794147295-15121900.jpg",
-            "https://www.tiereck.at/images/katzen/525/4395-1794147296-01925400.jpg",
-            "https://www.tiereck.at/images/katzen/525/4395-1792822341-91291200.jpg",
-            "https://www.tiereck.at/images/katzen/525/4395-1794147297-90327200.jpg",
+            "https://www.tiereck.at/images/katzen/525/4395-1794147298-78202100.jpg",
             "https://www.tiereck.at/images/katzen/525/4395-1793479377-57241200.jpg",
-            "https://www.tiereck.at/images/katzen/525/4395-1794148279-44888600.jpg",
             "https://www.tiereck.at/images/katzen/525/4395-1794147296-93305600.jpg",
-            "https://www.tiereck.at/images/katzen/525/4395-1794147298-78202100.jpg"
+            "https://www.tiereck.at/images/katzen/525/4395-1794148279-44888600.jpg",
+            "https://www.tiereck.at/images/katzen/525/4395-1794147297-90327200.jpg",
+            "https://www.tiereck.at/images/katzen/525/4395-1794147296-01925400.jpg",
+            "https://www.tiereck.at/images/katzen/525/4395-1792822341-91291200.jpg"
           ],
           "name": "Bitsy",
           "published_on": "",
@@ -2083,9 +2260,9 @@
             "https://www.tiereck.at/images/katzen/525/4394-1794148325-99371800.jpg",
             "https://www.tiereck.at/images/katzen/525/4394-1794148321-14124100.jpg",
             "https://www.tiereck.at/images/katzen/525/4394-1794148325-12905900.jpg",
+            "https://www.tiereck.at/images/katzen/525/4394-1794148324-13069000.jpg",
             "https://www.tiereck.at/images/katzen/525/4394-1792822360-00696400.jpg",
-            "https://www.tiereck.at/images/katzen/525/4394-1794148322-86829700.jpg",
-            "https://www.tiereck.at/images/katzen/525/4394-1794148324-13069000.jpg"
+            "https://www.tiereck.at/images/katzen/525/4394-1794148322-86829700.jpg"
           ],
           "name": "Ginny",
           "published_on": "",
@@ -2119,17 +2296,17 @@
           "health": [],
           "images": [
             "https://www.tiereck.at/images/katzen/525/4357-1795385426-93642600.jpg",
-            "https://www.tiereck.at/images/katzen/525/4357-1792845309-67104200.jpg",
             "https://www.tiereck.at/images/katzen/525/4357-1792845579-04625700.jpg",
+            "https://www.tiereck.at/images/katzen/525/4357-1792843546-62784000.jpg",
+            "https://www.tiereck.at/images/katzen/525/4357-1792342822-45936100.jpg",
             "https://www.tiereck.at/images/katzen/525/4357-1792843547-61805700.jpg",
+            "https://www.tiereck.at/images/katzen/525/4357-1792845309-67104200.jpg",
+            "https://www.tiereck.at/images/katzen/525/4357-1794152414-84085700.jpg",
             "https://www.tiereck.at/images/katzen/525/4357-1792845308-82597100.jpg",
+            "https://www.tiereck.at/images/katzen/525/4357-1792342819-23369400.jpg",
             "https://www.tiereck.at/images/katzen/525/4357-1792845312-31114500.jpg",
             "https://www.tiereck.at/images/katzen/525/4357-1792845311-39570500.jpg",
-            "https://www.tiereck.at/images/katzen/525/4357-1792342819-23369400.jpg",
-            "https://www.tiereck.at/images/katzen/525/4357-1794152414-84085700.jpg",
-            "https://www.tiereck.at/images/katzen/525/4357-1792845310-47628700.jpg",
-            "https://www.tiereck.at/images/katzen/525/4357-1792843546-62784000.jpg",
-            "https://www.tiereck.at/images/katzen/525/4357-1792342822-45936100.jpg"
+            "https://www.tiereck.at/images/katzen/525/4357-1792845310-47628700.jpg"
           ],
           "name": "Steve",
           "published_on": "",
@@ -2164,25 +2341,25 @@
           "images": [
             "https://www.tiereck.at/images/katzen/525/4356-1795385107-36043600.jpg",
             "https://www.tiereck.at/images/katzen/525/4356-1792845358-17902900.jpg",
-            "https://www.tiereck.at/images/katzen/525/4356-1795385121-39505900.jpg",
-            "https://www.tiereck.at/images/katzen/525/4356-1792843510-69373600.jpg",
-            "https://www.tiereck.at/images/katzen/525/4356-1795385104-56350200.jpg",
-            "https://www.tiereck.at/images/katzen/525/4356-1792845357-24218900.jpg",
-            "https://www.tiereck.at/images/katzen/525/4356-1792845346-05049800.jpg",
-            "https://www.tiereck.at/images/katzen/525/4356-1792843511-87743100.jpg",
-            "https://www.tiereck.at/images/katzen/525/4356-1795385113-01822200.jpg",
-            "https://www.tiereck.at/images/katzen/525/4356-1792845345-20259700.jpg",
-            "https://www.tiereck.at/images/katzen/525/4356-1792343313-79057400.jpg",
-            "https://www.tiereck.at/images/katzen/525/4356-1792845565-35096100.jpg",
-            "https://www.tiereck.at/images/katzen/525/4356-1795428099-14442600.jpg",
-            "https://www.tiereck.at/images/katzen/525/4356-1795385115-82688800.jpg",
-            "https://www.tiereck.at/images/katzen/525/4356-1792343456-31593100.jpg",
             "https://www.tiereck.at/images/katzen/525/4356-1795385124-15814400.jpg",
-            "https://www.tiereck.at/images/katzen/525/4356-1792845344-30031000.jpg",
-            "https://www.tiereck.at/images/katzen/525/4356-1795385110-16581900.jpg",
             "https://www.tiereck.at/images/katzen/525/4356-1795385118-57821100.jpg",
+            "https://www.tiereck.at/images/katzen/525/4356-1795385113-01822200.jpg",
+            "https://www.tiereck.at/images/katzen/525/4356-1792843510-69373600.jpg",
+            "https://www.tiereck.at/images/katzen/525/4356-1792845345-20259700.jpg",
+            "https://www.tiereck.at/images/katzen/525/4356-1795385104-56350200.jpg",
+            "https://www.tiereck.at/images/katzen/525/4356-1792843511-87743100.jpg",
+            "https://www.tiereck.at/images/katzen/525/4356-1795385100-97725900.jpg",
+            "https://www.tiereck.at/images/katzen/525/4356-1792845357-24218900.jpg",
+            "https://www.tiereck.at/images/katzen/525/4356-1795385115-82688800.jpg",
+            "https://www.tiereck.at/images/katzen/525/4356-1792845346-05049800.jpg",
             "https://www.tiereck.at/images/katzen/525/4356-1792845347-03371200.jpg",
-            "https://www.tiereck.at/images/katzen/525/4356-1795385100-97725900.jpg"
+            "https://www.tiereck.at/images/katzen/525/4356-1795428099-14442600.jpg",
+            "https://www.tiereck.at/images/katzen/525/4356-1792343313-79057400.jpg",
+            "https://www.tiereck.at/images/katzen/525/4356-1792845344-30031000.jpg",
+            "https://www.tiereck.at/images/katzen/525/4356-1795385121-39505900.jpg",
+            "https://www.tiereck.at/images/katzen/525/4356-1792343456-31593100.jpg",
+            "https://www.tiereck.at/images/katzen/525/4356-1792845565-35096100.jpg",
+            "https://www.tiereck.at/images/katzen/525/4356-1795385110-16581900.jpg"
           ],
           "name": "Elvis",
           "published_on": "",
@@ -2218,16 +2395,16 @@
           ],
           "images": [
             "https://www.tiereck.at/images/katzen/525/4342-1797681411-37389200.jpg",
-            "https://www.tiereck.at/images/katzen/525/4342-1790179476-45010000.jpg",
-            "https://www.tiereck.at/images/katzen/525/4342-1797681415-98102700.jpg",
-            "https://www.tiereck.at/images/katzen/525/4342-1794133037-35691200.jpg",
-            "https://www.tiereck.at/images/katzen/525/4342-1797681412-85846500.jpg",
             "https://www.tiereck.at/images/katzen/525/4342-1795259060-22433500.jpg",
-            "https://www.tiereck.at/images/katzen/525/4342-1790179474-54106200.jpg",
-            "https://www.tiereck.at/images/katzen/525/4342-1795259063-33361600.jpg",
+            "https://www.tiereck.at/images/katzen/525/4342-1790179476-45010000.jpg",
             "https://www.tiereck.at/images/katzen/525/4342-1788601458-19826300.jpg",
+            "https://www.tiereck.at/images/katzen/525/4342-1795259061-78089600.jpg",
+            "https://www.tiereck.at/images/katzen/525/4342-1797681412-85846500.jpg",
+            "https://www.tiereck.at/images/katzen/525/4342-1795259063-33361600.jpg",
+            "https://www.tiereck.at/images/katzen/525/4342-1794133037-35691200.jpg",
+            "https://www.tiereck.at/images/katzen/525/4342-1797681415-98102700.jpg",
             "https://www.tiereck.at/images/katzen/525/4342-1790179480-96975800.jpg",
-            "https://www.tiereck.at/images/katzen/525/4342-1795259061-78089600.jpg"
+            "https://www.tiereck.at/images/katzen/525/4342-1790179474-54106200.jpg"
           ],
           "name": "Olaf",
           "published_on": "",
@@ -2235,98 +2412,6 @@
           "shared_url": false,
           "source_id": "",
           "url": "https://www.tiereck.at/katzen/olaf1"
-        },
-        {
-          "age": "8 Monate",
-          "breed": "",
-          "description": "Henri & Maurice suchen besondere Menschen! Für Henri und Maurice wünschen wir uns ein ganz besonderes Zuhause . Ein Zuhause bei Menschen, die auch vorsichtigen Katzen eine Chance geben und sie so akzeptieren, wie sie sind. Mit ihrer Pflegemami spielen die beiden bereits, doch beim Anfassen heißt es ganz klar: Nein, danke! Das ist für Henri und Maurice momentan einfach ein No-Go. Gesucht werden daher einfühlsame Menschen ohne kleine Kinder, die nichts erzwingen und…",
-          "facts": {
-            "Artgenossen notwendig": "Ja, Vermittlung nur gemeinsam (Pärchen)",
-            "Charakter": "verspielt",
-            "Corona/FIP": "nicht getestet",
-            "FIV": "nicht getestet",
-            "FeLV": "nicht getestet",
-            "Fellfarbe(n)": "schwarz grau",
-            "Fellmuster": "getigert",
-            "Gechipt": "ja",
-            "Gemüt": "vorsichtig",
-            "Haartyp": "kurz",
-            "Hunde": "eventuell (unbek.)",
-            "Kastriert": "ja",
-            "Kinder": "eventuell (unbek.)",
-            "Nötiger Lebensraum": "drinnen & draußen",
-            "Parasitenbehandlung": "ja",
-            "Untersucht": "ja"
-          },
-          "health": [],
-          "images": [
-            "https://www.tiereck.at/images/katzen/525/4302-1796758642-47378800.jpg",
-            "https://www.tiereck.at/images/katzen/525/4302-1790538143-77318200.jpg",
-            "https://www.tiereck.at/images/katzen/525/4302-1791659160-54877400.jpg",
-            "https://www.tiereck.at/images/katzen/525/4302-1796758615-80626500.jpg",
-            "https://www.tiereck.at/images/katzen/525/4302-1790538129-56403000.jpg",
-            "https://www.tiereck.at/images/katzen/525/4302-1796758630-72669100.jpg",
-            "https://www.tiereck.at/images/katzen/525/4302-1791659170-94088300.jpg",
-            "https://www.tiereck.at/images/katzen/525/4302-1794168791-87313500.jpg",
-            "https://www.tiereck.at/images/katzen/525/4302-1796758649-81098500.jpg",
-            "https://www.tiereck.at/images/katzen/525/4302-1791659157-84659500.jpg",
-            "https://www.tiereck.at/images/katzen/525/4302-1791659173-76092600.jpg",
-            "https://www.tiereck.at/images/katzen/525/4302-1796758628-10338000.jpg",
-            "https://www.tiereck.at/images/katzen/525/4302-1790538147-26356300.jpg",
-            "https://www.tiereck.at/images/katzen/525/4302-1796758639-73761300.jpg",
-            "https://www.tiereck.at/images/katzen/525/4302-1790538138-01933300.jpg",
-            "https://www.tiereck.at/images/katzen/525/4302-1791659822-19531400.jpg",
-            "https://www.tiereck.at/images/katzen/525/4302-1796758652-42913200.jpg",
-            "https://www.tiereck.at/images/katzen/525/4302-1790538132-15479000.jpg",
-            "https://www.tiereck.at/images/katzen/525/4302-1796758618-41181400.jpg"
-          ],
-          "name": "Maurice",
-          "published_on": "",
-          "sex": "männlich",
-          "shared_url": false,
-          "source_id": "",
-          "url": "https://www.tiereck.at/katzen/maurice1"
-        },
-        {
-          "age": "8 Monate",
-          "breed": "",
-          "description": "Henri & Maurice suchen besondere Menschen! Für Henri und Maurice wünschen wir uns ein ganz besonderes Zuhause . Ein Zuhause bei Menschen, die auch vorsichtigen Katzen eine Chance geben und sie so akzeptieren, wie sie sind. Mit ihrer Pflegemami spielen die beiden bereits, doch beim Anfassen heißt es ganz klar: Nein, danke! Das ist für Henri und Maurice momentan einfach ein No-Go. Gesucht werden daher einfühlsame Menschen ohne kleine Kinder, die nichts erzwingen und…",
-          "facts": {
-            "Artgenossen notwendig": "Ja, Vermittlung nur gemeinsam (Pärchen)",
-            "Charakter": "verspielt",
-            "Corona/FIP": "negativ",
-            "FIV": "negativ",
-            "FeLV": "negativ",
-            "Fellfarbe(n)": "schwarz grau",
-            "Fellmuster": "getigert",
-            "Gechipt": "ja",
-            "Gemüt": "vorsichtig",
-            "Haartyp": "kurz",
-            "Hunde": "eventuell (unbek.)",
-            "Kastriert": "ja",
-            "Kinder": "eventuell (unbek.)",
-            "Nötiger Lebensraum": "drinnen & draußen",
-            "Parasitenbehandlung": "ja",
-            "Untersucht": "ja"
-          },
-          "health": [],
-          "images": [
-            "https://www.tiereck.at/images/katzen/525/4301-1796757620-37127900.jpg",
-            "https://www.tiereck.at/images/katzen/525/4301-1790538053-30786700.jpg",
-            "https://www.tiereck.at/images/katzen/525/4301-1790538039-31652500.jpg",
-            "https://www.tiereck.at/images/katzen/525/4301-1790538048-92465300.jpg",
-            "https://www.tiereck.at/images/katzen/525/4301-1791659092-97385700.jpg",
-            "https://www.tiereck.at/images/katzen/525/4301-1796757623-01006600.jpg",
-            "https://www.tiereck.at/images/katzen/525/4301-1790538032-03611600.jpg",
-            "https://www.tiereck.at/images/katzen/525/4301-1790538041-93078300.jpg",
-            "https://www.tiereck.at/images/katzen/525/4301-1790538029-35445700.jpg"
-          ],
-          "name": "Henri",
-          "published_on": "",
-          "sex": "männlich",
-          "shared_url": false,
-          "source_id": "",
-          "url": "https://www.tiereck.at/katzen/henri1"
         }
       ]
     }
